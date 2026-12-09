@@ -19,6 +19,7 @@ send_key tab
 send_key tab
 send_key tab
 send_key tab
+send_key tab
 get_speech_history 80
 expect -last 80 リンク 4
 expect -last 80 リンク 3

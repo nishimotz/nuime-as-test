@@ -7,7 +7,7 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0015-04.html
 # META code-id=WAIC-CODE-0015-04
 # META browser=firefox
-# META status=not-automatable
+# META status=known-gap
 # REASON: 公式は blockquote の通知を求めるが、NVDA は引用であることを通知せず本文のみを読む。
 # EVIDENCE: 2026-12-09 実測: ヘレン ケラーは言いました 自己憐憫は…（引用の通知なし）
 

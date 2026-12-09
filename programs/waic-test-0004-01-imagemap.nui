@@ -7,7 +7,7 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0004-01.html
 # META code-id=WAIC-CODE-0004-01
 # META browser=firefox
-# META status=not-automatable
+# META status=known-gap
 # REASON: 公式は「イメージマップであることの通知」を求めるが、NVDA はイメージマップとして通知せず、領域リンク名と画像名（poly）を読むだけ。
 # EVIDENCE: 2026-12-09 実測: お問い合わせ先一覧 ページ内 リンク / 4F雑貨 書籍 リンク poly … 画像
 

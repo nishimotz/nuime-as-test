@@ -7,7 +7,7 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0028-02.html
 # META code-id=WAIC-CODE-0028-02
 # META browser=firefox
-# META status=not-automatable
+# META status=env-dependent
 # REASON: 公式はスタイルシート有効/無効での読み順の比較を求めるが、NUI からブラウザのスタイルシート切替を操作できない。
 # EVIDENCE: 手順: ユーザエージェントでスタイルシートを無効にして再確認（自動化不可）
 

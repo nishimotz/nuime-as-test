@@ -7,7 +7,7 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0085-01.html
 # META code-id=WAIC-CODE-0085-01
 # META browser=firefox
-# META status=not-automatable
+# META status=env-dependent
 # REASON: 公式はオートコンプリートの過去入力情報の読み上げを求めるが、事前の入力履歴が環境依存で、NUI から再現できない。
 # EVIDENCE: 2026-12-09 実測: 4 欄のラベルのみ（候補リストは未発生）
 

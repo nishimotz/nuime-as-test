@@ -7,6 +7,7 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0012-01.html
 # META code-id=WAIC-CODE-0012-01
 # META browser=firefox
+# META verified=2026-12-10
 
 ensure_browser_focus
 dismiss_dialog

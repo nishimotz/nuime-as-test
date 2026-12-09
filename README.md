@@ -39,6 +39,13 @@ WAIC の「テスト手順（音声閲覧環境）」と「期待される結果
 | 「何らかの手段が提供されている」「判別できるように通知される」型 | 43 | 自動判定はできない。発話の**証拠提示**のみ |
 | 期待が「なし」または手順が「テスト不要」 | 21（うち手順がテスト不要 7） | `status=not-needed`（一部は視覚手順のみ） |
 
+現在のテストごとの区分は [docs/waic-verification-status.md](docs/waic-verification-status.md) に自動生成しています。
+
+- **A 検証済み**: 手順と期待を実装し、実機で安定（`# META verified=` 付き、合格率 1.00）
+- **B 安定（浅い）**: 実行は安定しているが、順序・否定・回数・多段手順が未検証
+- **C 不安定**: 直近の反復で合格率 < 1.00（待ち・フォーカス・expect 設計の問題）
+- **D1/D2/D3**: `not-needed` / `known-gap` / `env-dependent`
+
 「実行可能 106 ファイル」は「106 テストの適合を自動で判定できる」という意味ではありません。`expect` が通ったことは、公式の期待を満たすための証拠の 1 つです。
 
 ### 安定性の確認
@@ -68,6 +75,7 @@ pwsh -File .\tools\stability-check.ps1 -Suite core -Repeat 5 -WaitForNvdaSeconds
 | `# META status=known-gap` | NVDA が通知しない（不適合の可能性）。証拠のみで合否は人間が判断 |
 | `# META status=env-dependent` | 環境・操作に依存し、自動実行では安定しない。理由を `# REASON:` に記載 |
 | `# META scope=code-only` | 上流にテスト仕様が無いコードページ用（WAIC テストではない） |
+| `# META verified=YYYY-MM-DD` | 実機で安定を確認した日付（A 区分の根拠） |
 
 `tools/run-as-test-browsers.ps1` は `Sc` / `TestId` をこのメタデータから読み取ります。
 

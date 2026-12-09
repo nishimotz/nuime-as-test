@@ -7,6 +7,7 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0007-01.html
 # META code-id=WAIC-CODE-0007-01
 # META browser=firefox
+# META verified=2026-12-10
 
 # 公式の期待: (1) -ref.html へ遷移する (2) メールアドレスが URL エンコードされ URL 末尾に付加される
 ensure_browser_focus https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0007-01.html

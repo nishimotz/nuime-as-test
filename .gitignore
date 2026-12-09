@@ -1,0 +1,8 @@
+logs/
+chats/
+images/
+.nuime/
+*.mp4
+
+# nuiproject.yaml の手動バックアップ（履歴は git が持つ）
+nuiproject.yaml.bak*

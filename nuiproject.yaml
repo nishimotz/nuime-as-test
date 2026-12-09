@@ -1,0 +1,35 @@
+name: nuime-as-test
+programsDir: programs
+runsDir: logs
+chatsDir: chats
+skillsDir: skills
+imagesDir: images
+defaultProgram: programs/waic-suite-smoke.nui
+defaultEnvironment: default
+llm: 
+nvda:
+  physicalKey: insert
+  modifierKeys: 
+  clipboardClearAfterSeconds: 
+  effectiveClipboardClearAfterSeconds: 30
+mcp:
+  http:
+    enabled: true
+    port: 3002
+    listenAll: false
+    bind: loopback
+    authSecret: mcp_http_auth
+    allowAnonymous: false
+    allowQueryToken: false
+    toolSubset: all
+    policy: exclusive_nvda
+    autoPort: false
+    protocolVersion: 
+    statelessMode: hybrid
+approvals: 
+ui: 
+schedules: []
+environments:
+  default:
+    variables:
+      BROWSER: firefox

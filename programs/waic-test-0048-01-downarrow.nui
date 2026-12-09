@@ -1,0 +1,76 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC-TEST-0048-01
+# META nui-version=2
+# META test-id=WAIC-TEST-0048-01
+# META sc=1.3.1
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0048-01.html
+# META browser=firefox
+
+ensure_browser_focus
+dismiss_dialog
+ensure_browse_mode
+send_key control+home
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key tab
+get_last_speech
+send_key NVDA+tab
+get_last_speech
+send_key tab
+get_last_speech
+send_key NVDA+tab
+get_last_speech
+get_speech_history 200
+expect -last 200 郵便番号
+expect -last 200 {郵便番号 グループ}
+expect -last 200 {前半3桁 エディット …}

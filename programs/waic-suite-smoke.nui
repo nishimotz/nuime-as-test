@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC as_test 0029 + 0053 スモークスイート（L2）
+# META nui-version=2
+# META layer=2
+# META test-id=WAIC-AS-SUITE
+# META sc=1.3.1
+# META browser=firefox
+# -on-error continue -result により、途中失敗があっても全件完走して失敗件数を記録する。
+# 3 ブラウザ横断の AS 網羅集計には tools/run-as-test-browsers.ps1 を使用する。
+# 実行例 (CLI): nuime run programs/waic-suite-smoke.nui --browser chrome
+
+set failures 0
+
+run_program programs/waic-test-0029-01-aria-describedby-button-label.nui -on-error continue -result res
+if {[string match error:* $res]} {
+    expr $failures+1 failures
+}
+run_program programs/waic-test-0029-02-aria-describedby-input.nui -on-error continue -result res
+if {[string match error:* $res]} {
+    expr $failures+1 failures
+}
+run_program programs/waic-test-0029-03-aria-describedby-button.nui -on-error continue -result res
+if {[string match error:* $res]} {
+    expr $failures+1 failures
+}
+run_program programs/waic-test-0029-04-aria-describedby-hidden.nui -on-error continue -result res
+if {[string match error:* $res]} {
+    expr $failures+1 failures
+}
+run_program programs/waic-test-0029-05-aria-describedby-xhtml.nui -on-error continue -result res
+if {[string match error:* $res]} {
+    expr $failures+1 failures
+}
+run_program programs/waic-test-0029-06-aria-describedby-script.nui -on-error continue -result res
+if {[string match error:* $res]} {
+    expr $failures+1 failures
+}
+run_program programs/waic-test-0029-07-aria-describedby-labelledby.nui -on-error continue -result res
+if {[string match error:* $res]} {
+    expr $failures+1 failures
+}
+run_program programs/waic-test-0029-08-aria-describedby-multi.nui -on-error continue -result res
+if {[string match error:* $res]} {
+    expr $failures+1 failures
+}
+run_program programs/waic-test-0053-01-downarrow.nui -on-error continue -result res
+if {[string match error:* $res]} {
+    expr $failures+1 failures
+}

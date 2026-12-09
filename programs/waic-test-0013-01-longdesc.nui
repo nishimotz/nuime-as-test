@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC-TEST-0013-01: longdesc 属性付き img 要素の代替テキスト
+# META nui-version=2
+# META test-id=WAIC-TEST-0013-01
+# META sc=1.1.1
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0013-01.html
+# META browser=firefox
+
+ensure_browser_focus
+dismiss_dialog
+ensure_browse_mode
+clear_speech_history
+
+send_key control+home
+get_speech_history 60
+expect -last 60 -all 詳細説明あり 会員数の遷移グラフ 画像

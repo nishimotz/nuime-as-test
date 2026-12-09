@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC-TEST-0039-01: リンクの aria-label による目的の明確化
+# META nui-version=2
+# META test-id=WAIC-TEST-0039-01
+# META sc=2.4.4
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0039-01.html
+# META browser=firefox
+
+ensure_browser_focus
+dismiss_dialog
+ensure_browse_mode
+clear_speech_history
+
+send_key control+home
+send_key tab
+send_key NVDA+tab
+get_last_speech
+expect -all JIS X 8341-3 改正の続きを読む リンク
+

@@ -1,0 +1,34 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC-TEST-0019-03: 音声閲覧環境 (リンクの目的の特定)
+# META nui-version=2
+# META test-id=WAIC-TEST-0019-03
+# META sc=1.1.1
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0010-01.html
+# META browser=firefox
+
+# 期待される挙動: リンクにフォーカスした際、リンクテキストと、関連付けられた見出し（または表のヘッダー）から目的が特定できること。
+
+ensure_browser_focus
+dismiss_dialog
+ensure_focus_mode
+send_key control+home
+
+# 1. 最初のリンク（Twitter等）を確認
+send_key tab
+send_key NVDA+tab
+get_last_speech
+
+# 2. 次のリンク（名前の隣のTwitter等）を確認
+send_key tab
+send_key NVDA+tab
+get_last_speech
+
+# 3. さらに次の要素を確認
+send_key tab
+send_key NVDA+tab
+get_last_speech
+
+get_speech_history 120
+expect -last 120 Twitter
+send_key escape

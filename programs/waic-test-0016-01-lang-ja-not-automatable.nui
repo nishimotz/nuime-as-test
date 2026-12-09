@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC-TEST-0016-01: html lang="ja" の音声言語切替（NUI 自動判定対象外）
+# META nui-version=2
+# META test-id=WAIC-TEST-0016-01
+# META sc=3.1.1
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0016-01.html
+# META status=not-automatable
+# REASON: WAIC-CODE-0016-02.html（lang="en"）との「12345」読み上げ音声言語（日本語音声 vs 英語音声）の聴覚比較テストであり、NVDA テキスト発話ログだけでは言語切替を判定できない。

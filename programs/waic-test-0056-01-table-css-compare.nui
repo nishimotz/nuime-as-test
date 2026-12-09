@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC-TEST-0056-01: テーブル（CSS 有効/無効の比較）
+# META nui-version=2
+# META test-id=WAIC-TEST-0056-01
+# META sc=1.1.1
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0056-01.html
+# META browser=firefox
+
+ensure_browser_focus
+dismiss_dialog
+ensure_browse_mode
+send_key control+home
+send_key t
+get_last_speech
+send_key t
+get_last_speech
+get_speech_history 60
+expect -last 60 Web 開発
+expect -last 60 テーブル

@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC-TEST-0088-02: nav + aria-labelledby
+# META nui-version=2
+# META test-id=WAIC-TEST-0088-02
+# META sc=1.3.1
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0088-02.html
+# META browser=firefox
+
+ensure_browser_focus
+dismiss_dialog
+ensure_browse_mode
+send_key control+home
+send_key d
+get_last_speech
+send_key d
+get_last_speech
+get_speech_history 60
+expect -last 60 メインメニュー
+expect -last 60 関連情報
+expect -last 60 ナビゲーション

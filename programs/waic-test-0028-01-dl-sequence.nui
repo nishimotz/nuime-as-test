@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC-TEST-0028-01: CSS 配置と dl / dt / dd の読み上げ順序
+# META nui-version=2
+# META test-id=WAIC-TEST-0028-01
+# META sc=1.3.2
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0028-01.html
+# META browser=firefox
+
+ensure_browser_focus
+dismiss_dialog
+ensure_browse_mode
+clear_speech_history
+
+send_key control+home
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+get_speech_history 120
+expect -last 120 製品
+expect -last 120 電話
+expect -last 120 地域
+expect -last 120 東京

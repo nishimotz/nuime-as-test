@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC-TEST-0052-01: aria-live="assertive" + focus によるエラー通知（複数項目）
+# META nui-version=2
+# META test-id=WAIC-TEST-0052-01
+# META sc=3.3.1
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0052-01.html
+# META browser=firefox
+
+ensure_browser_focus
+dismiss_dialog
+ensure_focus_mode
+send_key control+home
+send_key tab
+send_key tab
+send_key tab
+send_key tab
+send_key enter
+get_speech_history 60
+expect -last 60 必須の入力欄すべてに入力してから再送信してください

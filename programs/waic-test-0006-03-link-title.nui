@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC-TEST-0006-03: title 属性付きリンク
+# META nui-version=2
+# META test-id=WAIC-TEST-0006-03
+# META sc=2.4.4, 2.4.9
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0006-03.html
+# META browser=firefox
+
+ensure_browser_focus
+dismiss_dialog
+ensure_browse_mode
+send_key control+home
+send_key tab
+get_last_speech
+get_speech_history 30
+expect -last 30 Home

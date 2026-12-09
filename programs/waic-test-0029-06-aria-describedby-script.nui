@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC as_test 0029-06: aria-describedby（button・script 生成）
+# META nui-version=2
+# META test-id=WAIC-TEST-0029-06
+# META sc=1.3.1
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0029-06.html
+# META browser=firefox
+
+ensure_browser_focus
+send_key control+home
+get_last_speech
+
+send_key b
+get_last_speech
+
+get_speech_history 30
+expect -last 30 メインページへ戻る
+expect -last 30 -any 閉じる 破棄 メインページに戻ります
+send_key escape

@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC-TEST-0031-01: role="toolbar" の読み上げ
+# META nui-version=2
+# META test-id=WAIC-TEST-0031-01
+# META sc=4.1.2
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0031-01.html
+# META browser=firefox
+
+ensure_browser_focus
+dismiss_dialog
+ensure_browse_mode
+clear_speech_history
+
+send_key control+home
+send_key tab
+send_key tab
+get_speech_history 80
+expect -last 80 ツールバー
+expect -last 80 Home

@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC-TEST-0057-01
+# META nui-version=2
+# META test-id=WAIC-TEST-0057-01
+# META sc=4.1.2
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0057-01.html
+# META browser=firefox
+
+ensure_browser_focus
+dismiss_dialog
+send_key control+home
+get_last_speech
+send_key tab
+get_last_speech
+send_key NVDA+tab
+get_last_speech
+send_key tab
+get_last_speech
+send_key NVDA+tab
+get_last_speech
+send_key tab
+get_last_speech
+send_key NVDA+tab
+get_last_speech
+send_key tab
+get_last_speech
+send_key NVDA+tab
+get_last_speech
+get_speech_history 220
+expect -last 220 {トグルボタン 押されていません}
+expect -last 220 {トグルボタン 押されています}
+expect -last 220 {トグルボタン … 一部チェック}

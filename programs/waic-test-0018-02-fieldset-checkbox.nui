@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC-TEST-0018-02: fieldset / legend（チェックボックス群）
+# META nui-version=2
+# META test-id=WAIC-TEST-0018-02
+# META sc=1.3.1, 3.3.2
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0018-02.html
+# META browser=firefox
+
+ensure_browser_focus
+dismiss_dialog
+ensure_focus_mode
+send_key control+home
+send_key tab
+get_last_speech
+send_key tab
+send_key tab
+send_key tab
+send_key tab
+send_key tab
+get_last_speech
+get_speech_history 100
+expect -last 100 -all 好きな外国の作家は シェイクスピア
+expect -last 100 -all 好きな日本の作家は 芥川龍之介

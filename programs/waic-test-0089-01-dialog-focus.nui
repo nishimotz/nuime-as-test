@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC-TEST-0089-01: dialog 要素モーダルの開閉とフォーカス移動
+# META nui-version=2
+# META test-id=WAIC-TEST-0089-01
+# META sc=2.4.3
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0089-01.html
+# META browser=firefox
+
+ensure_browser_focus
+dismiss_dialog
+ensure_focus_mode
+send_key control+home
+send_key tab
+send_key enter
+send_key tab
+get_last_speech
+get_speech_history 60
+expect -last 60 メーリングリストに登録
+expect -last 60 名前

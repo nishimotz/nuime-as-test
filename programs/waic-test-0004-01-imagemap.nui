@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC-TEST-0004-01: イメージマップの area 要素の代替テキスト
+# META nui-version=2
+# META test-id=WAIC-TEST-0004-01
+# META sc=1.1.1
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0004-01.html
+# META browser=firefox
+
+ensure_browser_focus
+dismiss_dialog
+ensure_browse_mode
+clear_speech_history
+
+send_key control+home
+send_key tab
+get_last_speech
+expect -all お問い合わせ先一覧 リンク
+
+send_key tab
+get_last_speech
+expect -all 4F雑貨 書籍 リンク
+
+send_key tab
+get_last_speech
+expect -all 3F衣料品 リンク
+
+send_key tab
+get_last_speech
+expect -all 2Fお菓子 その他食品 リンク
+
+send_key tab
+get_last_speech
+expect -all 1F生鮮食品 リンク
+

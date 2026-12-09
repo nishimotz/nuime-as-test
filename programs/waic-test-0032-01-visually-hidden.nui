@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC-TEST-0032-01: visually-hidden によるリンク目的の補足
+# META nui-version=2
+# META test-id=WAIC-TEST-0032-01
+# META sc=2.4.4
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0032-01.html
+# META browser=firefox
+
+ensure_browser_focus
+dismiss_dialog
+ensure_browse_mode
+clear_speech_history
+
+send_key control+home
+send_key tab
+send_key NVDA+tab
+get_speech_history 80
+expect -last 80 -all ワシントンが経済成長を刺激する 全文表示 リンク

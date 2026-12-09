@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC as_test 3 ブラウザ横断スモークスイート（L2）
+# META nui-version=2
+# META layer=2
+# META test-id=WAIC-AS-SMOKE-BROWSERS
+# META sc=1.3.1
+# META browser=firefox
+# -browser / -on-error continue / -result により Firefox / Chrome / Edge を連続検証する。
+
+set failures 0
+
+foreach b {firefox chrome edge} {
+    run_program programs/waic-test-0029-01-aria-describedby-button-label.nui -browser $b -on-error continue -result res
+    if {[string match error:* $res]} {
+        expr $failures+1 failures
+    }
+    run_program programs/waic-test-0005-01-title.nui -browser $b -on-error continue -result res
+    if {[string match error:* $res]} {
+        expr $failures+1 failures
+    }
+    run_program programs/waic-test-0011-01-headings.nui -browser $b -on-error continue -result res
+    if {[string match error:* $res]} {
+        expr $failures+1 failures
+    }
+}

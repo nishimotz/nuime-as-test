@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC-TEST-0019-04: 見出し下の横並びリスト内リンク文脈
+# META nui-version=2
+# META test-id=WAIC-TEST-0019-04
+# META sc=2.4.4
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0019-04.html
+# META browser=firefox
+
+ensure_browser_focus
+dismiss_dialog
+ensure_browse_mode
+send_key control+home
+send_key h
+get_last_speech
+send_key tab
+send_key tab
+send_key tab
+send_key tab
+get_last_speech
+get_speech_history 80
+expect -last 80 ロイヤルパームホテル
+expect -last 80 お客様の声

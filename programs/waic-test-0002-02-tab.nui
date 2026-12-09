@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC-TEST-0002-02
+# META nui-version=2
+# META test-id=WAIC-TEST-0002-02
+# META sc=1.1.1
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0002-02.html
+# META browser=firefox
+
+ensure_browser_focus
+dismiss_dialog
+ensure_browse_mode
+send_key control+home
+get_last_speech
+send_key f6
+get_last_speech
+send_key tab
+get_last_speech
+send_key NVDA+tab
+get_last_speech
+get_speech_history 140
+expect -last 140 施設ご利用の手引き
+expect -last 140 PDFファイル
+expect -last 140 画像

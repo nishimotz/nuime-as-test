@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
+# SPDX-License-Identifier: CC-BY-4.0
+# WAIC-TEST-0121-01
+# META nui-version=2
+# META test-id=WAIC-TEST-0121-01
+# META sc=4.1.2
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0121-01.html
+# META browser=firefox
+
+ensure_browser_focus
+dismiss_dialog
+send_key control+home
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+send_key downArrow
+get_last_speech
+sleep 45
+get_speech_history 220
+expect -last 220 {The page at https://waic.github.io says: ダイアログ このページは20秒後に更新されます。表示時間を延長しますか?}
+expect -last 220 {OK ボタン}
+expect -last 220 {waic.github.io の内容 ダイアログ このページは20秒後に更新されます。表示時間を延長しますか?}

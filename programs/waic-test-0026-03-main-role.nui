@@ -11,11 +11,13 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
+clear_speech_history
 send_key control+home
 send_key d
 get_last_speech
 expect -all メイン ランドマーク
 
-# 公式の期待 2「main ランドマークの通知が二重に繰り返されない」は、NVDA が同一発話を
-# 抑制するため現状の NUI では回数を判定できない。出現回数 -count の提案を shuaruta/nuime-net#1046 に起票済み。
+# 公式の期待 2: main ランドマークの通知が二重に繰り返されない（#1048 の回数指定）
+get_speech_history 40
+assert -last 40 -count-at-most 1 {メイン ランドマーク}
 

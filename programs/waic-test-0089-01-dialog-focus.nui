@@ -10,9 +10,11 @@
 
 ensure_browser_focus
 dismiss_dialog
-ensure_focus_mode
+ensure_browse_mode
 send_key control+home
-send_key tab
+send_key f
+ensure_focus_mode
+clear_speech_history
 send_key enter
 send_key tab
 get_last_speech

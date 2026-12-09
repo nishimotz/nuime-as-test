@@ -11,12 +11,11 @@
 # フォーム走査は ensure_focus_mode + tab（F6 はブラウズ用・ここでは chrome/アドレスバーに入るため使わない）
 
 ensure_browser_focus
-dismiss_dialog
-ensure_focus_mode
+ensure_browse_mode
 send_key control+home
+send_key f
+ensure_focus_mode
 clear_speech_history
-send_key tab
-send_key NVDA+tab
 get_last_speech
 expect 1番目の受取人の名字
 send_key tab

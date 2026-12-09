@@ -14,8 +14,8 @@ ensure_browse_mode
 clear_speech_history
 
 send_key control+home
-send_key downArrow
-send_key downArrow
+send_key m
+wait_speech -timeout 5 フレーム
 get_speech_history 80
 expect -last 80 ウェブアクセシビリティ基盤委員会
 expect -last 80 インラインフレームを用いてWAICサイトを表示しています

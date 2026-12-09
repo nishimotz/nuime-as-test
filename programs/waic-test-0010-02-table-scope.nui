@@ -19,5 +19,5 @@ get_last_speech
 get_speech_history 60
 expect -last 60 営業部連絡先一覧
 expect -last 60 テーブル
-expect -last 60 4行
-expect -last 60 4列
+expect -last 60 5行
+expect -last 60 5列

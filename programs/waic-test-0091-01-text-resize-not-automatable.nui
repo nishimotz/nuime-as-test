@@ -3,7 +3,7 @@
 # WAIC-TEST-0091-01: CSS によるフォントサイズのキーワード指定
 # META nui-version=2
 # META test-id=WAIC-TEST-0091-01
-# META sc=1.4.4, 1.4.5, 1.4.8, 1.4.9
+# META sc=1.4.4, 1.4.5（参考）, 1.4.8, 1.4.9（参考）
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0091-01.html
 # META code-id=WAIC-CODE-0091-01
 # META status=not-automatable

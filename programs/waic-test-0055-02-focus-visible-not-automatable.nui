@@ -3,7 +3,7 @@
 # WAIC-TEST-0055-02: CSS によるフォーカスされた要素のハイライト (input 要素)
 # META nui-version=2
 # META test-id=WAIC-TEST-0055-02
-# META sc=1.4.1, 2.4.7
+# META sc=2.4.7, 1.4.1 (参考)
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0055-02.html
 # META code-id=WAIC-CODE-0055-02
 # META status=not-automatable

@@ -38,6 +38,8 @@ param(
 
     [int]$TimeoutSeconds = 90,
 
+    [int]$WaitForNvdaSeconds = 0,
+
     [switch]$IncludeNoExpect,
 
     [switch]$DryRun,
@@ -262,9 +264,14 @@ if ($DryRun) {
 }
 
 $headers = Initialize-McpSession -Url $McpUrl -AuthToken $Token
-$nvdaConnected = (Invoke-McpTool -Url $McpUrl -Headers $headers -Id 2 -Name "is_nvda_connected" -Arguments @{}).Trim()
-if ($nvdaConnected -ne "true") {
-    throw "NVDA is not connected (is_nvda_connected=$nvdaConnected). Connect NVDA before running tests."
+$deadline = (Get-Date).AddSeconds($WaitForNvdaSeconds)
+while ($true) {
+    $nvdaConnected = (Invoke-McpTool -Url $McpUrl -Headers $headers -Id 2 -Name "is_nvda_connected" -Arguments @{}).Trim()
+    if ($nvdaConnected -eq "true") { break }
+    if ((Get-Date) -ge $deadline) {
+        throw "NVDA is not connected (is_nvda_connected=$nvdaConnected). Run 'nuime nvda wait', or pass -WaitForNvdaSeconds."
+    }
+    Start-Sleep -Seconds 5
 }
 
 $timestamp = Get-Date -Format "yyyyMMdd-HHmmss"

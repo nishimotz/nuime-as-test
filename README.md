@@ -41,6 +41,19 @@ WAIC の「テスト手順（音声閲覧環境）」と「期待される結果
 
 「実行可能 106 ファイル」は「106 テストの適合を自動で判定できる」という意味ではありません。`expect` が通ったことは、公式の期待を満たすための証拠の 1 つです。
 
+### 安定性の確認
+
+1 回緑だっただけでは安定とは判断できません。同じテストを繰り返し実行して合格率を見ます。
+
+```powershell
+# NVDA の再接続を最大 60 秒待ち、コア群を 5 回ずつ実行
+pwsh -File .\tools\stability-check.ps1 -Suite core -Repeat 5 -WaitForNvdaSeconds 60
+```
+
+`logs/stability-<timestamp>/` に Markdown と JSON を出力し、テスト×ブラウザごとの合格率・失敗回数・最後の失敗理由を記録します。`-MinPassRate` を下回ると終了コード 1 を返します。
+
+`run-as-test-browsers.ps1` も `-WaitForNvdaSeconds` を受け付け、NVDA 未接続のまま黙って 0 件実行することを防ぎます。
+
 ## メタデータ
 
 各 `.nui` の先頭に、機械可読なメタデータを置いています。

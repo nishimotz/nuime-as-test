@@ -22,4 +22,4 @@ send_key enter
 get_last_speech
 get_speech_history 220
 expect -last 220 ファーストネームを入力してください。ラストネームを入力してください。メールアドレスを入力してください。
-expect -last 220 {アラート … ファーストネームを入力してください…}
+expect -last 220 {アラート ファーストネームを入力してください}

@@ -1,5 +1,6 @@
 ﻿# SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
+#Requires -Version 7.0
 <#
 .SYNOPSIS
     WAIC as_test プログラムを複数ブラウザ（firefox / chrome / edge）で自動実行し、
@@ -21,7 +22,7 @@
     .\tools\run-as-test-browsers.ps1 -Suite core
 
 .EXAMPLE
-    # waic-test-* も含めて全件実行（expect 未設定のものも記録対象にする場合）
+    # waic-test-* をすべて実行（対象外ファイルも記録する場合は -IncludeNoExpect を併用。waic-code-* は含まない）
     .\tools\run-as-test-browsers.ps1 -Suite all -IncludeNoExpect
 #>
 [CmdletBinding()]
@@ -239,12 +240,13 @@ function Parse-RunProgramOutput {
     }
     return [pscustomobject]@{
         RawText    = $Text
-        RunId      = $kv["run_id"]
-        Error      = $kv["error"]
-        Status     = $kv["status"]
-        Passed     = $kv["expectations_passed"]
-        Failed     = $kv["expectations_failed"]
-        ErrorHint  = $kv["hint"]
+        RunId       = $kv["run_id"]
+        Error       = $kv["error"]
+        Status      = $kv["status"]
+        Succeeded   = $kv["succeeded"]
+        Verified    = $kv["verified"]
+        Expectations = $kv["expectations_ok"]
+        ErrorHint   = $kv["hint"]
     }
 }
 
@@ -291,16 +293,20 @@ foreach ($browser in $Browsers) {
             }
         }
 
+        # run_program の実出力は succeeded / verified / expectations_ok=N/M。
+        # 旧実装は存在しない expectations_passed/failed を読み、完了した実行を常に PASS としていた。
+        $expectationsAllPassed = $false
+        if ($parsed.Expectations -match '^(\d+)/(\d+)$') {
+            $expectationsAllPassed = ([int]$Matches[1] -eq [int]$Matches[2])
+        }
+
         $outcome = if ($item.ExpectCount -eq 0) {
             if ($summary -and $summary.succeeded) { "NO_EXPECT" } else { "ERROR" }
         }
-        elseif ($parsed.Error) {
+        elseif ($parsed.Error -or $parsed.Status -ne "ok") {
             "ERROR"
         }
-        elseif ($summary -and $summary.succeeded -eq $true) {
-            "PASS"
-        }
-        elseif ($parsed.Status -eq "ok" -and ($parsed.Failed -eq "0" -or [string]::IsNullOrEmpty($parsed.Failed))) {
+        elseif ($parsed.Verified -eq "true" -or $expectationsAllPassed) {
             "PASS"
         }
         else {
@@ -387,3 +393,9 @@ $md.ToString() | Set-Content -Path $mdPath -Encoding UTF8
 Write-Host "`n=== AS レポート出力完了 ===" -ForegroundColor Cyan
 Write-Host "Markdown: $mdPath"
 Write-Host "JSON:     $jsonPath"
+
+if ($null -ne $failures -and $failures.Count -gt 0) {
+    Write-Host "FAILED: $($failures.Count) 件（FAIL/ERROR）" -ForegroundColor Red
+    exit 1
+}
+exit 0

@@ -24,7 +24,7 @@
 
 ### テスト手順書（`WAIC-TEST-*.md`）
 
-`waic/as_test` リポジトリ全体には LICENSE ファイルがありません。そのため本リポジトリは、`WAIC-TEST-*.md` の手順文・期待結果の文面を逐語で複製せず、NVDA で実行可能な操作列として書き直しています。21 本の `# META status=not-automatable` ファイル（うち 3 本は `scope=code-only`）が公式の判定理由に言及する箇所は、出典のテスト ID を同じファイル内に明記しています。また、`WAIC-TEST-*.md` が存在しないコードページ 4 件は `# META scope=code-only` とし、WAIC のテストケースとしては扱いません。
+`waic/as_test` リポジトリ全体には LICENSE ファイルがありません。そのため本リポジトリは、`WAIC-TEST-*.md` の手順文・期待結果の文面を逐語で複製せず、NVDA で実行可能な操作列として書き直しています。22 本の `# META status=not-automatable` ファイル（うち 3 本は `scope=code-only`）が公式の判定理由に言及する箇所は、出典のテスト ID を同じファイル内に明記しています。また、`WAIC-TEST-*.md` が存在しないコードページ 4 件は `# META scope=code-only` とし、WAIC のテストケースとしては扱いません。
 
 ### AS 検証結果について
 

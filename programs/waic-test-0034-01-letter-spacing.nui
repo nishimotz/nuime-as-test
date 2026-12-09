@@ -7,17 +7,8 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0034-01.html
 # META code-id=WAIC-CODE-0034-01
 # META browser=firefox
+# META status=not-automatable
+# REASON: 公式は「とうきょうと」「ひがし きょう みやこ」という読みの比較を求めるが、NVDA の発話テキストは漢字のまま（「東京都」「東 京 都」）で読みを検証できない。
+# EVIDENCE: 2026-12-09 実測: 見出し レベル 2 東京都 / 見出し レベル 2 東 京 都
 
-ensure_browser_focus
-dismiss_dialog
-ensure_browse_mode
-send_key control+home
-send_key h
-get_last_speech
-send_key h
-get_last_speech
-send_key h
-get_last_speech
-get_speech_history 60
-expect -last 60 東京都
-expect -last 60 見出し
+# NVDA + Firefox での実測に基づき、自動判定の対象外とする。

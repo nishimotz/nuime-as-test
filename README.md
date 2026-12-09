@@ -15,8 +15,8 @@
 ## 収録内容
 
 - `programs/waic-test-*.nui`（**121 ファイル**）
-  - 実行可能テスト: **106 ファイル**（`WAIC-CODE-*.html` を対象に `expect` で発話検証）
-  - 自動化対象外: **15 ファイル**（`# META status=not-automatable` として理由を記録）
+  - 実行可能テスト: **99 ファイル**（`WAIC-CODE-*.html` を対象に `expect` で発話検証）
+  - 自動化対象外: **22 ファイル**（`# META status=not-automatable` として理由を記録）
 - `programs/waic-code-*.nui`（**4 ファイル**）
   - `WAIC-TEST-*.md` の仕様が存在しないコードページ用（`# META scope=code-only`）。WAIC のテストケースとしては数えません。
 - `programs/waic-suite-smoke.nui`

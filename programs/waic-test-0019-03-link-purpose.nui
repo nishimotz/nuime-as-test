@@ -33,3 +33,4 @@ get_last_speech
 get_speech_history 120
 expect -last 120 Twitter
 send_key escape
+expect -last 120 SNS

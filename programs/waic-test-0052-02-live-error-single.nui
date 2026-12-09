@@ -17,3 +17,4 @@ send_key tab
 send_key enter
 get_speech_history 60
 expect -last 60 電子メールアドレス
+expect -last 60 エラーがあります

@@ -8,19 +8,43 @@
 # META code-id=WAIC-CODE-0007-01
 # META browser=firefox
 
-ensure_browser_focus
+# 公式の期待: (1) -ref.html へ遷移する (2) メールアドレスが URL エンコードされ URL 末尾に付加される
+ensure_browser_focus https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0007-01.html
 dismiss_dialog
 ensure_browse_mode
+sleep 1
+get_last_speech -skip-mode-announcements
 clear_speech_history
 
 send_key control+home
 send_key tab
-send_key NVDA+tab
-get_last_speech
+get_last_speech -skip-mode-announcements
 expect -all メールアドレスを入力してください エディット
 
+set_clipboard test@example.com
+send_key control+v
+get_last_speech -skip-mode-announcements
+
 send_key tab
-send_key NVDA+tab
-get_last_speech
+get_last_speech -skip-mode-announcements
 expect -all 申し込む ボタン
 
+send_key enter
+sleep 3
+send_key control+l
+send_key control+c
+set submitted_url [get_clipboard]
+
+if {[string match *WAIC-CODE-0007-01-ref.html* $submitted_url]} {
+    set nav_ok yes
+} else {
+    set nav_ok no
+    assert __NAVIGATION_TO_REF_FAILED__
+}
+
+if {[string match *test%40example.com* $submitted_url]} {
+    set enc_ok yes
+} else {
+    set enc_ok no
+    assert __EMAIL_NOT_URL_ENCODED__
+}

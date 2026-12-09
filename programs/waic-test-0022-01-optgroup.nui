@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0022-01: セレクトメニュー内のグループ化 (optgroup 要素)
+# WAIC-TEST-0022-01: optgroup による選択肢のグループ化
 # META nui-version=2
 # META test-id=WAIC-TEST-0022-01
 # META sc=1.3.1
@@ -8,14 +8,30 @@
 # META code-id=WAIC-CODE-0022-01
 # META browser=firefox
 
-ensure_browser_focus
+ensure_browser_focus https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0022-01.html
 dismiss_dialog
 ensure_browse_mode
+sleep 1
+get_last_speech -skip-mode-announcements
 clear_speech_history
 
 send_key control+home
 send_key tab
-send_key NVDA+tab
-get_last_speech
+get_last_speech -skip-mode-announcements
 expect -all 好きな食べ物は何ですか コンボボックス
 
+send_key alt+downArrow
+sleep 1
+get_last_speech -skip-mode-announcements
+send_key downArrow
+sleep 1
+get_last_speech -skip-mode-announcements
+get_speech_history 40
+expect -last 40 フルーツ
+
+send_key downArrow
+send_key downArrow
+send_key downArrow
+get_last_speech -skip-mode-announcements
+get_speech_history 60
+expect -last 60 野菜

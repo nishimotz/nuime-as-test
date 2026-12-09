@@ -1,9 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0036-02: フォーカスの可視化（音声テスト対象外）
+# WAIC-TEST-0036-02: CSSによる背景色の適用 (フォーカスされた入力フィールド)
 # META nui-version=2
 # META test-id=WAIC-TEST-0036-02
 # META sc=2.4.7
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0036-02.html
+# META code-id=WAIC-CODE-0036-02
 # META status=not-automatable
 # REASON: 公式仕様（WAIC-TEST-0036-02.md）の「期待される結果 (音声閲覧環境)」が「なし」（視覚的フォーカスインジケータ専用テスト）。

@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0035-04: リスト項目の CSS 背景アイコン
+# WAIC-TEST-0035-04: CSS による装飾画像の付加（content プロパティ）
 # META nui-version=2
 # META test-id=WAIC-TEST-0035-04
 # META sc=1.1.1
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0035-04.html
+# META code-id=WAIC-CODE-0035-04
 # META browser=firefox
 
 ensure_browser_focus

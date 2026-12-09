@@ -1,9 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0119-01: キーボード操作専用（音声テスト対象外）
+# WAIC-TEST-0119-01: キーボード及びマウスのイベントハンドラを両方とも使用する
 # META nui-version=2
 # META test-id=WAIC-TEST-0119-01
 # META sc=2.1.1
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0119-01.html
+# META code-id=WAIC-CODE-0119-01
 # META status=not-automatable
 # REASON: 公式仕様（WAIC-TEST-0119-01.md）の「期待される結果 (音声閲覧環境)」が「なし」（キーボード操作の視覚的反応専用テスト）。

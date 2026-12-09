@@ -14,17 +14,35 @@
 
 ## 収録内容
 
-- `programs/waic-test-*.nui`（**126 ファイル**）
-  - 実行可能テスト: **111 ファイル**（`WAIC-CODE-*.html` を対象に `expect` で発話検証）
-  - 自動化対象外: **15 ファイル**（`# META status=not-automatable` として理由を記録）
+- `programs/waic-test-*.nui`（**121 ファイル**）
+  - 実行可能テスト: **109 ファイル**（`WAIC-CODE-*.html` を対象に `expect` で発話検証）
+  - 自動化対象外: **12 ファイル**（`# META status=not-automatable` として理由を記録）
+- `programs/waic-code-*.nui`（**4 ファイル**）
+  - `WAIC-TEST-*.md` の仕様が存在しないコードページ用（`# META scope=code-only`）。WAIC のテストケースとしては数えません。
 - `programs/waic-suite-smoke.nui`
   - 0029（`aria-describedby` 系 8 件）＋ `0053-01`（アイコンフォント）を連続実行する L2 スモークスイート
+  - 失敗が 1 件でもあれば、最後にスイート自体を失敗終了させます（`-on-error continue` で全件を実行したうえで判定）
 - `programs/waic-suite-browsers.nui`
   - Firefox / Chrome / Edge を横断実行する L2 マルチブラウザスモークスイート
 - `tools/run-as-test-browsers.ps1`
   - `nuime-desktop-mcp` 経由で複数ブラウザ・複数テストを一括実行し、Markdown / JSON レポートを生成するスクリプト
 - `nuiproject.yaml`
   - Nuime Desktop プロジェクト設定（既定プログラム: `programs/waic-suite-smoke.nui`、MCP HTTP ポート: `3002`）
+
+## メタデータ
+
+各 `.nui` の先頭に、機械可読なメタデータを置いています。
+
+| 行 | 意味 |
+|---|---|
+| `# META test-id=WAIC-TEST-xxxx-yy` | WAIC のテストケース ID（主キー） |
+| `# META code-id=WAIC-CODE-xxxx-yy` | 公式手順が指定する対象コードページ |
+| `# META url=...` | `code-id` の公開 URL（実行時に対象） |
+| `# META sc=...` | テストケースの対象達成基準（`WAIC-TEST-*.md` の記載どおり） |
+| `# META status=not-automatable` | 自動化対象外。理由を `# REASON:` に記載 |
+| `# META scope=code-only` | 上流にテスト仕様が無いコードページ用（WAIC テストではない） |
+
+`tools/run-as-test-browsers.ps1` は `Sc` / `TestId` をこのメタデータから読み取ります。
 
 ## 前提条件
 
@@ -81,7 +99,7 @@ SPDX-License-Identifier: CC-BY-4.0
 
 - 本リポジトリ固有の条件や追加ライセンスは設けません（上流の条件だけで完結させます）。
 - 帰属は [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) に集約し、各ファイルは SPDX ヘッダで機械的に判別できます。
-- `.nui` は上流の `WAIC-TEST-<id>.md` / `WAIC-CODE-<id>.html` と 1 対 1 に対応させ、ファイル名に同じテスト ID を含めています。
+- テストケース ID（`WAIC-TEST-<id>`）を主キーとし、ファイル名と `# META test-id` に含めています。対象ページは公式の `WAIC-TEST-*.md` が指定する `WAIC-CODE-*.html` に従い、`# META code-id` に記録します（同じコードページを複数のテストが共有する場合があります）。
 
 ### 非公式であること
 

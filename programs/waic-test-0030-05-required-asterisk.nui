@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0030-05: 入力必須項目（* 併記ラベル）
+# WAIC-TEST-0030-05: JavaScriptによって挿入されたaria-required 属性による必須項目の特定（input要素、select要素、textarea要素）
 # META nui-version=2
 # META test-id=WAIC-TEST-0030-05
 # META sc=1.3.1, 3.3.3
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0030-05.html
+# META code-id=WAIC-CODE-0030-05
 # META browser=firefox
 
 ensure_browser_focus

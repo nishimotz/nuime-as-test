@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0041-01: リンクの aria-labelledby による見出し結合
+# WAIC-TEST-0041-01: リンクの目的を示すために aria-labelledby を使用する
 # META nui-version=2
 # META test-id=WAIC-TEST-0041-01
 # META sc=2.4.4
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0041-01.html
+# META code-id=WAIC-CODE-0041-01
 # META browser=firefox
 
 ensure_browser_focus

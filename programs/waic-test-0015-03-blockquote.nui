@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0015-03: blockquote 要素の読み上げ
+# WAIC-TEST-0015-03: 引用 (blockquote 要素)
 # META nui-version=2
 # META test-id=WAIC-TEST-0015-03
 # META sc=1.3.1
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0015-03.html
+# META code-id=WAIC-CODE-0015-03
 # META browser=firefox
 
 ensure_browser_focus

@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0143-01: role="log" チャット自動返信のライブ通知
+# WAIC-TEST-0143-01: role属性による逐次的な更新の通知(role="log"の使用)
 # META nui-version=2
 # META test-id=WAIC-TEST-0143-01
 # META sc=4.1.3
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0143-01.html
+# META code-id=WAIC-CODE-0143-01
 # META browser=firefox
 
 ensure_browser_focus

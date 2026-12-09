@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0003-03: tabindex 混在（正・0・-1）のフォーカス順序
+# WAIC-TEST-0003-03: フォーカス移動順序を指定した複数のリンク (マークアップ順)
 # META nui-version=2
 # META test-id=WAIC-TEST-0003-03
 # META sc=2.4.3
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0003-03.html
+# META code-id=WAIC-CODE-0003-03
 # META browser=firefox
 
 ensure_browser_focus

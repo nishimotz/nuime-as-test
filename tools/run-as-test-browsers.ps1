@@ -98,6 +98,7 @@ function Get-TestProgramCatalog {
             FileName                  = $file.Name
             TestId                    = $meta["test-id"] ?? [System.IO.Path]::GetFileNameWithoutExtension($file.Name)
             Sc                        = $meta["sc"] ?? "-"
+            CodeId                    = $meta["code-id"] ?? "-"
             Url                       = $meta["url"] ?? ""
             MetaBrowser               = $meta["browser"] ?? "firefox"
             NuiVersion                = $meta["nui-version"] ?? "1"
@@ -251,7 +252,7 @@ $catalog = Get-TestProgramCatalog -ProgramsDir (Join-Path $ProjectRoot "programs
 
 Write-Host "=== WAIC as_test Multi-Browser Catalog ($Suite) ===" -ForegroundColor Cyan
 Write-Host "Tests selected: $($catalog.Count) | Browsers: $($Browsers -join ', ')"
-$catalog | Format-Table TestId, Sc, NuiVersion, ExpectCount, HasBareEnsureBrowserFocus, RelativePath -AutoSize
+$catalog | Format-Table TestId, CodeId, Sc, NuiVersion, ExpectCount, HasBareEnsureBrowserFocus, RelativePath -AutoSize
 
 if ($DryRun) {
     Write-Host "[DryRun] 実行はスキップしました。Desktop + NVDA 接続後に -DryRun なしで実行してください。" -ForegroundColor Yellow
@@ -315,6 +316,7 @@ foreach ($browser in $Browsers) {
 
         $results += [pscustomobject]@{
             TestId        = $item.TestId
+            CodeId        = $item.CodeId
             Sc            = $item.Sc
             Url           = $item.Url
             RelativePath  = $item.RelativePath
@@ -349,12 +351,12 @@ $md = New-Object System.Text.StringBuilder
 [void]$md.AppendLine("")
 [void]$md.AppendLine("## AS 結果マトリクス")
 [void]$md.AppendLine("")
-$headerCols = @("Test ID", "SC", "URL") + $Browsers
+$headerCols = @("Test ID", "Code", "SC", "URL") + $Browsers
 [void]$md.AppendLine("| " + ($headerCols -join " | ") + " |")
 [void]$md.AppendLine("| " + (($headerCols | ForEach-Object { "---" }) -join " | ") + " |")
 
 foreach ($item in $catalog) {
-    $cells = @($item.TestId, $item.Sc, $item.Url)
+    $cells = @($item.TestId, $item.CodeId, $item.Sc, $item.Url)
     foreach ($b in $Browsers) {
         $r = $results | Where-Object { $_.RelativePath -eq $item.RelativePath -and $_.Browser -eq $b } | Select-Object -First 1
         if ($null -eq $r) {

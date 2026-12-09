@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0056-01: テーブル（CSS 有効/無効の比較）
+# WAIC-TEST-0056-01: レイアウトデザインのためのスペーサー画像ではなく、CSS を使用する（マージンとパディング）
 # META nui-version=2
 # META test-id=WAIC-TEST-0056-01
 # META sc=1.1.1
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0056-01.html
+# META code-id=WAIC-CODE-0056-01
 # META browser=firefox
 
 ensure_browser_focus

@@ -15,3 +15,7 @@ send_key control+home
 send_key d
 get_last_speech
 expect -all メイン ランドマーク
+
+# 公式の期待 2「main ランドマークの通知が二重に繰り返されない」は、NVDA が同一発話を
+# 抑制するため現状の NUI では回数を判定できない。出現回数 -count の提案を shuaruta/nuime-net#1046 に起票済み。
+

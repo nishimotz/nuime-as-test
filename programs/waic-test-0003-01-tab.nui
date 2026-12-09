@@ -7,6 +7,7 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0003-01.html
 # META code-id=WAIC-CODE-0003-01
 # META browser=firefox
+# META verified=2026-12-10
 # 期待順（Tab+NVDA+tab 先頭10）: 名字→名前→住所→スイカ→オリジナルスタンプ→メロディカード→メッセージ→プレビュー→2番目名字→2番目名前
 # フォーム走査は ensure_focus_mode + tab（F6 はブラウズ用・ここでは chrome/アドレスバーに入るため使わない）
 

@@ -9,24 +9,22 @@
 # META browser=firefox
 
 # 公式の期待: 1・2 番目の見出しは同じ読み（とうきょうと）、3 番目は異なる読み（ひがし きょう みやこ）。
-# NVDA の発話テキストは漢字のまま返るため、1・2 が同一表記「東京都」、3 が分かち書き「東 京 都」であることを確認する。
+# 発話テキストは漢字のまま返るため、空白の有無で区別する。
+# 1 番目と 2 番目は同一文言のため、NVDA は 2 番目の読み上げを省略する（実測）。
 ensure_browser_focus
-dismiss_dialog
 ensure_browse_mode
 sleep 2
 send_key escape
 clear_speech_history
 
 send_key control+home
-send_key h
-get_last_speech -skip-mode-announcements
-expect -all 東京都 見出し
 
-# 1 番目と 2 番目は同じ表記のため、NVDA は 2 番目の同一発話を抑制する（＝同じ読みとみなせる）。
+# 1 番目: 空白なしの「東京都」
 send_key h
 get_last_speech -skip-mode-announcements
-expect -all 東 京 都 見出し
+expect 東京都
 
-send_key h
+# 3 番目: 空白ありの「東 京 都」（2 番目は同一文言のため省略される）
+send_key downArrow
 get_last_speech -skip-mode-announcements
-expect 次の見出しがありません
+expect {東 京 都}

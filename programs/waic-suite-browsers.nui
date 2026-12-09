@@ -24,3 +24,12 @@ foreach b {firefox chrome edge} {
         expr $failures+1 failures
     }
 }
+
+# 実行結果の判定: -on-error continue のため、失敗があっても実行は続く。
+# 最後に failures を確認し、1 件でもあればスイート自体を失敗させる（assert は未一致で hard-fail）。
+if {[string equal $failures 0]} {
+    set suite_status ok
+} else {
+    set suite_status failed
+    assert __WAIC_SUITE_FAILED__
+}

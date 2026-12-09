@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0054-02: role="group" + aria-labelledby + aria-label（電話番号）
+# WAIC-TEST-0054-02: aria-label による不可視ラベルの提供 (複数の input 要素に分かれた入力欄)
 # META nui-version=2
 # META test-id=WAIC-TEST-0054-02
 # META sc=4.1.2
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0054-02.html
+# META code-id=WAIC-CODE-0054-02
 # META browser=firefox
 
 ensure_browser_focus

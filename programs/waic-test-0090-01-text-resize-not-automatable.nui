@@ -1,9 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0090-01: テキストのサイズ変更（音声テスト対象外）
+# WAIC-TEST-0090-01: CSS によるフォントサイズのパーセント指定
 # META nui-version=2
 # META test-id=WAIC-TEST-0090-01
-# META sc=1.4.4, 1.4.8
+# META sc=1.4.4, 1.4.5, 1.4.8, 1.4.9
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0090-01.html
+# META code-id=WAIC-CODE-0090-01
 # META status=not-automatable
 # REASON: 公式仕様（WAIC-TEST-0090-01.md）の「期待される結果 (音声閲覧環境)」が「なし」（文字拡大・視覚表示専用テスト）。

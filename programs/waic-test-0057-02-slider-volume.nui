@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0057-02: 音量調整スライダー（aria-valuenow 動的変更）
+# WAIC-TEST-0057-02: role="slider" へのステート、プロパティ指定
 # META nui-version=2
 # META test-id=WAIC-TEST-0057-02
 # META sc=4.1.2
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0057-02.html
+# META code-id=WAIC-CODE-0057-02
 # META browser=firefox
 
 ensure_browser_focus

@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0007-02: select 変更で自動遷移せず送信ボタンで移動
+# WAIC-TEST-0007-02: セレクトメニューと送信ボタン
 # META nui-version=2
 # META test-id=WAIC-TEST-0007-02
 # META sc=3.2.2
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0007-02.html
+# META code-id=WAIC-CODE-0007-02
 # META browser=firefox
 
 ensure_browser_focus

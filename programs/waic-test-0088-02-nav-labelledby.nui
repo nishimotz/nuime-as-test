@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0088-02: nav + aria-labelledby
+# WAIC-TEST-0088-02: セマンティックな HTML 要素を用いてページの領域を識別する（事例2）
 # META nui-version=2
 # META test-id=WAIC-TEST-0088-02
 # META sc=1.3.1
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0088-02.html
+# META code-id=WAIC-CODE-0088-02
 # META browser=firefox
 
 ensure_browser_focus

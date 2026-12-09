@@ -1,23 +1,22 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0027-03: banner / main[role=main] / contentinfo ランドマーク走査
+# WAIC-TEST-0027-03: main ランドマークへの直接移動 (main 要素 : main のみ)
 # META nui-version=2
 # META test-id=WAIC-TEST-0027-03
 # META sc=2.4.1
-# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0027-03.html
+# META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0026-02.html
+# META code-id=WAIC-CODE-0026-02
 # META browser=firefox
 
+# 対象ページは main 要素のみ（バナー・情報は無い）。
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
+clear_speech_history
+
 send_key control+home
 send_key d
 get_last_speech
-send_key d
-get_last_speech
-send_key d
-get_last_speech
 get_speech_history 60
-expect -last 60 バナー
 expect -last 60 メイン
-expect -last 60 情報
+expect -last 60 ランドマーク

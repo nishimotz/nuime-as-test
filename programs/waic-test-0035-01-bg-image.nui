@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0035-01: CSS 背景画像（画像として読まれないことの確認）
+# WAIC-TEST-0035-01: CSS による装飾画像の付加（body要素：background プロパティ）
 # META nui-version=2
 # META test-id=WAIC-TEST-0035-01
 # META sc=1.1.1
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0035-01.html
+# META code-id=WAIC-CODE-0035-01
 # META browser=firefox
 
 ensure_browser_focus

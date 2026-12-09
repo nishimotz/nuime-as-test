@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0043-02: role="application" + aria-labelledby + aria-describedby
+# WAIC-TEST-0043-02: リージョンとランドマークに名前 (name) を付けるために、aria-labelledby を使用する
 # META nui-version=2
 # META test-id=WAIC-TEST-0043-02
 # META sc=1.3.1
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0043-02.html
+# META code-id=WAIC-CODE-0043-02
 # META browser=firefox
 
 ensure_browser_focus

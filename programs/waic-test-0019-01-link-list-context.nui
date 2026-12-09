@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0019-01: リスト項目内のリンク文脈
+# WAIC-TEST-0019-01: リンクの目的の特定 (リスト項目)
 # META nui-version=2
 # META test-id=WAIC-TEST-0019-01
 # META sc=2.4.4
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0019-01.html
+# META code-id=WAIC-CODE-0019-01
 # META browser=firefox
 
 ensure_browser_focus

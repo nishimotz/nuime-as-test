@@ -1,9 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0015-06: sub 要素（下付き文字）の通知（NUI 自動判定対象外）
+# WAIC-TEST-0015-06: 下付き文字 (sub 要素)
 # META nui-version=2
 # META test-id=WAIC-TEST-0015-06
 # META sc=1.3.1
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0015-06.html
+# META code-id=WAIC-CODE-0015-06
 # META status=not-automatable
 # REASON: NVDA 既定設定では sub 要素（下付き文字）の書式属性を自動通知しないため、NUI expect での自動判定が困難。

@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0052-02: aria-live="assertive" + focus によるエラー通知（単一項目）
+# WAIC-TEST-0052-02: エラーフィールドを示すために aria-invalid を使用する
 # META nui-version=2
 # META test-id=WAIC-TEST-0052-02
 # META sc=3.3.1
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0052-02.html
+# META code-id=WAIC-CODE-0052-02
 # META browser=firefox
 
 ensure_browser_focus

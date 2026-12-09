@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0032-01: visually-hidden によるリンク目的の補足
+# WAIC-TEST-0032-01: CSSによって不可視にされたリンクテキスト
 # META nui-version=2
 # META test-id=WAIC-TEST-0032-01
-# META sc=2.4.4
+# META sc=2.4.4, 2.4.9
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0032-01.html
+# META code-id=WAIC-CODE-0032-01
 # META browser=firefox
 
 ensure_browser_focus

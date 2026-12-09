@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0019-03: 音声閲覧環境 (リンクの目的の特定)
+# WAIC-TEST-0019-03: リンクの目的の特定 (テーブル)
 # META nui-version=2
 # META test-id=WAIC-TEST-0019-03
-# META sc=1.1.1
+# META sc=2.4.4
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0010-01.html
+# META code-id=WAIC-CODE-0010-01
 # META browser=firefox
 
 # 期待される挙動: リンクにフォーカスした際、リンクテキストと、関連付けられた見出し（または表のヘッダー）から目的が特定できること。

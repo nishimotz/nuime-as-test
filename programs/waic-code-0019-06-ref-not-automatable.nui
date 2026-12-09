@@ -1,9 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
 # WAIC-TEST-0019-06: 参照用ページ（単独テスト対象外）
+# META scope=code-only
 # META nui-version=2
-# META test-id=WAIC-TEST-0019-06
+# META test-id=WAIC-CODE-0019-06
 # META sc=2.4.4
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0019-06.html
+# META code-id=WAIC-CODE-0019-06
 # META status=not-automatable
 # REASON: 単独の WAIC-TEST-*.md 仕様が存在しない参照用 HTML ファイル。

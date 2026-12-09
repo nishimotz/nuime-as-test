@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0121-01
+# WAIC-TEST-0121-01: 制限時間が切れようとしていることを利用者に警告するスクリプトを提供する
 # META nui-version=2
 # META test-id=WAIC-TEST-0121-01
-# META sc=4.1.2
+# META sc=2.2.1
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0121-01.html
+# META code-id=WAIC-CODE-0121-01
 # META browser=firefox
 
 ensure_browser_focus

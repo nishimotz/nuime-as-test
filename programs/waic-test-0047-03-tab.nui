@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0047-03
+# WAIC-TEST-0047-03: 複数のラベルを付けるために aria-labelledby を使用する
 # META nui-version=2
 # META test-id=WAIC-TEST-0047-03
-# META sc=1.3.1
+# META sc=1.3.1, 4.1.2
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0047-03.html
+# META code-id=WAIC-CODE-0047-03
 # META browser=firefox
 
 ensure_browser_focus

@@ -1,10 +1,11 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0031-02: role="tree" / role="treeitem"
+# WAIC-TEST-0031-02: role 属性による役割の指定 (tree, treeitem, group)
 # META nui-version=2
 # META test-id=WAIC-TEST-0031-02
 # META sc=4.1.2
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0031-02.html
+# META code-id=WAIC-CODE-0031-02
 # META browser=firefox
 
 ensure_browser_focus

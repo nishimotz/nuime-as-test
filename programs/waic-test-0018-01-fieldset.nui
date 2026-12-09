@@ -24,6 +24,14 @@ send_key NVDA+tab
 get_last_speech
 expect -all 芥川龍之介 ラジオボタン
 
+# 3 番目のラジオ（川端康成）は fieldset の外。直前の group と誤解されないことを確認する。
+send_key tab
+get_last_speech -skip-mode-announcements
+expect 川端康成
+if {[speech_contains 作者は]} {
+    assert __LEGEND_OF_PREVIOUS_FIELDSET__
+}
+
 get_speech_history 120
 expect -last 120 ハムレットの作者は
 expect -last 120 坊っちゃんの作者は

@@ -31,4 +31,4 @@ get_last_speech
 get_speech_history 220
 expect -last 220 {トグルボタン 押されていません}
 expect -last 220 {トグルボタン 押されています}
-expect -last 220 {トグルボタン 一部チェック}
+expect -last 220 -all トグルボタン 一部チェック

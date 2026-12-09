@@ -20,3 +20,8 @@ send_key NVDA+tab
 get_last_speech
 get_speech_history 220
 expect -last 220 {閉じる ボタン}
+
+# 公式の期待: ボタン名は「閉じる」。可視ラベルの「X」は読まれない。
+if {[speech_contains X]} {
+    assert __VISUAL_X_ANNOUNCED__
+}

@@ -38,7 +38,7 @@
 | `# META test-id=WAIC-TEST-xxxx-yy` | WAIC のテストケース ID（主キー） |
 | `# META code-id=WAIC-CODE-xxxx-yy` | 公式手順が指定する対象コードページ |
 | `# META url=...` | `code-id` の公開 URL（実行時に対象） |
-| `# META sc=...` | テストケースの対象達成基準（`WAIC-TEST-*.md` の記載どおり） |
+| `# META sc=...` | テストケースの対象達成基準（`WAIC-TEST-*.md` の記載文字列をそのまま。読点や「（参考）」も含む） |
 | `# META status=not-automatable` | 自動化対象外。理由を `# REASON:` に記載 |
 | `# META scope=code-only` | 上流にテスト仕様が無いコードページ用（WAIC テストではない） |
 

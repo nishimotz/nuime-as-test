@@ -10,12 +10,21 @@
 
 ensure_browser_focus
 dismiss_dialog
-ensure_focus_mode
+ensure_browse_mode
+sleep 1
 send_key control+home
 send_key tab
+get_last_speech -skip-mode-announcements
+expect チョコレートタイプ
+
+# ラジオボタンは矢印キーで移動する（Tab はグループ単位）
+send_key downArrow
+send_key downArrow
 get_last_speech
-send_key tab
-get_last_speech
-get_speech_history 60
-expect -last 60 チョコレートタイプ
-expect -last 60 購入
+expect -all すっきり抹茶タイプ ラジオボタン
+
+# 公式の期待: 3 番目のラジオボタンで「期間限定」は読み上げられない
+if {[speech_contains 期間限定]} {
+    assert __LIMITED_PERIOD_ANNOUNCED__
+}
+

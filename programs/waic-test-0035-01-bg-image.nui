@@ -15,3 +15,8 @@ send_key control+home
 read_current_line
 get_speech_history 40
 expect -last 40 ウェブアクセシビリティ基盤委員会公開サイト
+
+# 公式の期待: 背景画像は「画像」として読み上げられない
+if {[speech_contains 画像]} {
+    assert __BACKGROUND_IMAGE_ANNOUNCED__
+}

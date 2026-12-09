@@ -14,6 +14,11 @@ ensure_focus_mode
 send_key control+home
 send_key tab
 get_last_speech
+
+# 公式の期待: 3 番目のチェックボックスで「定期借家」は読み上げられない
+if {[speech_contains 定期借家]} {
+    assert __TEIKI_SHAKUYA_ANNOUNCED__
+}
 send_key tab
 get_last_speech
 send_key tab

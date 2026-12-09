@@ -34,3 +34,8 @@ send_key NVDA+tab
 get_last_speech
 expect -all 電話番号 エディット
 
+# 公式の期待: 4 番目の入力欄で「ハイフンは不要」は読み上げられない
+if {[speech_contains ハイフン]} {
+    assert __HYPHEN_HINT_ANNOUNCED__
+}
+

@@ -22,3 +22,11 @@ send_key NVDA+upArrow
 get_last_speech
 get_speech_history 120
 expect -last 120 -any リンク {ウェブアクセシビリティ基盤委員会公開サイト}
+
+# 公式の期待: アイコン画像の代替テキストは読み上げられない
+if {[speech_contains 画像]} {
+    assert __IMAGE_ANNOUNCED__
+}
+if {[speech_contains H2-1]} {
+    assert __IMAGE_FILENAME_ANNOUNCED__
+}

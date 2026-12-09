@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC as_test 0029-06: aria-describedby（button・script 生成）
+# WAIC-TEST-0029-06: aria-describedby 属性による説明ラベルの提供 (button要素 : aria-label属性と併用 : aria-describedby属性を script で生成)
 # META nui-version=2
 # META test-id=WAIC-TEST-0029-06
 # META sc=1.3.1, 3.3.2

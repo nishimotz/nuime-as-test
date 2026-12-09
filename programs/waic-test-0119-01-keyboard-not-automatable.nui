@@ -6,5 +6,5 @@
 # META sc=2.1.1
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0119-01.html
 # META code-id=WAIC-CODE-0119-01
-# META status=not-automatable
+# META status=not-needed
 # REASON: 公式仕様（WAIC-TEST-0119-01.md）の「期待される結果 (音声閲覧環境)」が「なし」（キーボード操作の視覚的反応専用テスト）。

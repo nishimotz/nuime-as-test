@@ -74,4 +74,4 @@ get_last_speech
 get_speech_history 200
 expect -last 200 郵便番号
 expect -last 200 {郵便番号 グループ}
-expect -last 200 {前半3桁 エディット …}
+expect -last 200 {前半3桁 エディット}

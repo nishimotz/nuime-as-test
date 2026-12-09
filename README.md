@@ -15,8 +15,8 @@
 ## 収録内容
 
 - `programs/waic-test-*.nui`（**121 ファイル**）
-  - 実行可能テスト: **109 ファイル**（`WAIC-CODE-*.html` を対象に `expect` で発話検証）
-  - 自動化対象外: **12 ファイル**（`# META status=not-automatable` として理由を記録）
+  - 実行可能テスト: **99 ファイル**（`WAIC-CODE-*.html` を対象に `expect` で発話検証）
+  - 自動化対象外: **22 ファイル**（内訳: `not-needed` 10 / `known-gap` 7 / `env-dependent` 5。理由を `# REASON:` に記録）
 - `programs/waic-code-*.nui`（**4 ファイル**）
   - `WAIC-TEST-*.md` の仕様が存在しないコードページ用（`# META scope=code-only`）。WAIC のテストケースとしては数えません。
 - `programs/waic-suite-smoke.nui`
@@ -29,6 +29,38 @@
 - `nuiproject.yaml`
   - Nuime Desktop プロジェクト設定（既定プログラム: `programs/waic-suite-smoke.nui`、MCP HTTP ポート: `3002`）
 
+## 自動検証の範囲（重要）
+
+WAIC の「テスト手順（音声閲覧環境）」と「期待される結果（音声閲覧環境）」は同じ形をしていません。本リポジトリの 121 テストは次の 3 種類に分かれます。
+
+| 種類 | 件数（目安） | 本リポジトリでの扱い |
+|---|---|---|
+| 期待が具体的な文字列で書かれている | 57 | `expect` / `assert` で自動判定できる |
+| 「何らかの手段が提供されている」「判別できるように通知される」型 | 43 | 自動判定はできない。発話の**証拠提示**のみ |
+| 期待が「なし」または手順が「テスト不要」 | 21（うち手順がテスト不要 7） | `status=not-needed`（一部は視覚手順のみ） |
+
+現在のテストごとの区分は [docs/waic-verification-status.md](docs/waic-verification-status.md) に自動生成しています。
+
+- **A 検証済み**: 手順と期待を実装し、実機で安定（`# META verified=` 付き、合格率 1.00）
+- **B 安定（浅い）**: 実行は安定しているが、順序・否定・回数・多段手順が未検証
+- **C 不安定**: 直近の反復で合格率 < 1.00（待ち・フォーカス・expect 設計の問題）
+- **D1/D2/D3**: `not-needed` / `known-gap` / `env-dependent`
+
+「実行可能 106 ファイル」は「106 テストの適合を自動で判定できる」という意味ではありません。`expect` が通ったことは、公式の期待を満たすための証拠の 1 つです。
+
+### 安定性の確認
+
+1 回緑だっただけでは安定とは判断できません。同じテストを繰り返し実行して合格率を見ます。
+
+```powershell
+# NVDA の再接続を最大 60 秒待ち、コア群を 5 回ずつ実行
+pwsh -File .\tools\stability-check.ps1 -Suite core -Repeat 5 -WaitForNvdaSeconds 60
+```
+
+`logs/stability-<timestamp>/` に Markdown と JSON を出力し、テスト×ブラウザごとの合格率・失敗回数・最後の失敗理由を記録します。`-MinPassRate` を下回ると終了コード 1 を返します。
+
+`run-as-test-browsers.ps1` も `-WaitForNvdaSeconds` を受け付け、NVDA 未接続のまま黙って 0 件実行することを防ぎます。
+
 ## メタデータ
 
 各 `.nui` の先頭に、機械可読なメタデータを置いています。
@@ -39,8 +71,11 @@
 | `# META code-id=WAIC-CODE-xxxx-yy` | 公式手順が指定する対象コードページ |
 | `# META url=...` | `code-id` の公開 URL（実行時に対象） |
 | `# META sc=...` | テストケースの対象達成基準（`WAIC-TEST-*.md` の記載文字列をそのまま。読点や「（参考）」も含む） |
-| `# META status=not-automatable` | 自動化対象外。理由を `# REASON:` に記載 |
+| `# META status=not-needed` | 公式が音声テスト不要・期待なし。テストする対象がない |
+| `# META status=known-gap` | NVDA が通知しない（不適合の可能性）。証拠のみで合否は人間が判断 |
+| `# META status=env-dependent` | 環境・操作に依存し、自動実行では安定しない。理由を `# REASON:` に記載 |
 | `# META scope=code-only` | 上流にテスト仕様が無いコードページ用（WAIC テストではない） |
+| `# META verified=YYYY-MM-DD` | 実機で安定を確認した日付（A 区分の根拠） |
 
 `tools/run-as-test-browsers.ps1` は `Sc` / `TestId` をこのメタデータから読み取ります。
 

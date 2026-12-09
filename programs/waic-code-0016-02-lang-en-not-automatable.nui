@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0016-02: 比較用英語ページ（単独テスト対象外）
+# WAIC-CODE-0016-02: 比較用英語ページ（単独テスト対象外）
 # META scope=code-only
 # META nui-version=2
 # META test-id=WAIC-CODE-0016-02

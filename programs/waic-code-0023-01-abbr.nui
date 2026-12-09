@@ -20,4 +20,4 @@ send_key rightArrow
 get_speech_history 60
 # NVDA + Firefox の既定設定では <abbr title="笑顔"> の title を読まず、
 # 記号を文字単位で「ベキジョー」と読む（AS 検証上の仕様ギャップ記録）。
-expect -last 60 笑顔
+expect -last 60 ベキジョー

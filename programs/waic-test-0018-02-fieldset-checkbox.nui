@@ -23,3 +23,13 @@ get_last_speech
 get_speech_history 100
 expect -last 100 -all 好きな外国の作家は シェイクスピア
 expect -last 100 -all 好きな日本の作家は 芥川龍之介
+
+# 川端康成は fieldset の外。直前の group と誤解されないことを確認する。
+send_key tab
+send_key tab
+send_key tab
+get_last_speech -skip-mode-announcements
+expect 川端康成
+if {[speech_contains 作者は]} {
+    assert __LEGEND_OF_PREVIOUS_FIELDSET__
+}

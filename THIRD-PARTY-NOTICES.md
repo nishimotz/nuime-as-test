@@ -6,7 +6,7 @@
 
 - 出典: [waic/as_test](https://github.com/waic/as_test) / 実行対象: [https://waic.github.io/as_test/](https://waic.github.io/as_test/)
 - 作成者: ウェブアクセシビリティ基盤委員会（WAIC）
-- ライセンス: **CC BY 4.0** — 参照している `WAIC-CODE-*.html` 124 件のうち 121 件に `<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">` が付されています。
+- ライセンス: **CC BY 4.0** — 参照している `WAIC-CODE-*.html` 119 件のうち 116 件に `<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">` が付されています。
 
 各 `.nui` の `# META url=` が参照先です。`.nui` 側には WAIC の HTML・手順文を複製せず、キー操作列と期待発話の文字列のみを独自に記述しています。
 
@@ -24,7 +24,7 @@
 
 ### テスト手順書（`WAIC-TEST-*.md`）
 
-`waic/as_test` リポジトリ全体には LICENSE ファイルがありません。そのため本リポジトリは、`WAIC-TEST-*.md` の手順文・期待結果の文面を逐語で複製せず、NVDA で実行可能な操作列として書き直しています。12 本の `# META status=not-automatable` ファイルが公式の判定理由に言及する箇所は、出典のテスト ID を同じファイル内に明記しています。また、`WAIC-TEST-*.md` が存在しないコードページ 4 件は `# META scope=code-only` とし、WAIC のテストケースとしては扱いません。
+`waic/as_test` リポジトリ全体には LICENSE ファイルがありません。そのため本リポジトリは、`WAIC-TEST-*.md` の手順文・期待結果の文面を逐語で複製せず、NVDA で実行可能な操作列として書き直しています。22 本の `# META status=not-needed|known-gap|env-dependent` ファイル（うち 3 本は `scope=code-only`）が公式の判定理由に言及する箇所は、出典のテスト ID を同じファイル内に明記しています。また、`WAIC-TEST-*.md` が存在しないコードページ 4 件は `# META scope=code-only` とし、WAIC のテストケースとしては扱いません。
 
 ### AS 検証結果について
 

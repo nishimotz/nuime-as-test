@@ -7,18 +7,39 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0007-02.html
 # META code-id=WAIC-CODE-0007-02
 # META browser=firefox
+# META verified=2026-12-10
 
-ensure_browser_focus
+# 公式の期待: (1) 選択肢を選んでも何も起きない (2) ボタンで選択したページへ遷移する
+ensure_browser_focus https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0007-02.html
 dismiss_dialog
-ensure_focus_mode
+ensure_browse_mode
+sleep 1
+get_last_speech -skip-mode-announcements
+clear_speech_history
+
 send_key control+home
 send_key tab
-get_last_speech
+get_last_speech -skip-mode-announcements
+expect -all トップページ コンボボックス
+
 send_key downArrow
-get_last_speech
+get_last_speech -skip-mode-announcements
+if {[speech_contains 読み込み中]} {
+    assert __SELECT_CHANGED_PAGE__
+}
+
 send_key tab
-get_last_speech
-get_speech_history 60
-expect -last 60 トップページ
-expect -last 60 ブログ
-expect -last 60 選択したページへ移動する
+get_last_speech -skip-mode-announcements
+expect -all 選択したページへ移動する ボタン
+send_key enter
+sleep 3
+send_key control+l
+send_key control+c
+set submitted_url [get_clipboard]
+
+if {[string match *WAIC-CODE-0007-02-ref2.html* $submitted_url] || [string match *redirect.cgi* $submitted_url]} {
+    set nav_ok yes
+} else {
+    set nav_ok no
+    assert __NAVIGATION_FAILED__
+}

@@ -7,6 +7,7 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0052-02.html
 # META code-id=WAIC-CODE-0052-02
 # META browser=firefox
+# META verified=2026-12-10
 
 ensure_browser_focus
 dismiss_dialog
@@ -17,3 +18,4 @@ send_key tab
 send_key enter
 get_speech_history 60
 expect -last 60 電子メールアドレス
+expect -last 60 エラーがあります

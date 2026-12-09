@@ -6,5 +6,5 @@
 # META sc=2.4.7, 1.4.1 (参考)
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0055-02.html
 # META code-id=WAIC-CODE-0055-02
-# META status=not-automatable
+# META status=not-needed
 # REASON: 公式仕様（WAIC-TEST-0055-02.md）の「期待される結果 (音声閲覧環境)」が「なし」（視覚的フォーカススタイル専用テスト）。

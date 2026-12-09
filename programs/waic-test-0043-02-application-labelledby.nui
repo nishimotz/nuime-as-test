@@ -7,14 +7,8 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0043-02.html
 # META code-id=WAIC-CODE-0043-02
 # META browser=firefox
+# META status=known-gap
+# REASON: 公式は application ランドマーク・名前・説明文の 3 点を求めるが、NVDA + Firefox は「アプリ カレンダー」までしか読まず、説明文（ボストンレッドソックスの試合スケジュールのカレンダーです）を通知しないため。
+# EVIDENCE: 2026-12-09 実測: アプリ カレンダー / カレンダー（説明文なし）
 
-ensure_browser_focus
-dismiss_dialog
-ensure_browse_mode
-send_key control+home
-send_key downArrow
-send_key downArrow
-send_key downArrow
-get_speech_history 60
-expect -last 60 アプリ
-expect -last 60 カレンダー
+# 手動確認: 説明文が読まれないことは、このテストの不適合（NVDA 側の aria-describedby 対応）を示す。

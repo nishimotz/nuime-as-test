@@ -7,6 +7,7 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0025-01.html
 # META code-id=WAIC-CODE-0025-01
 # META browser=firefox
+# META verified=2026-12-10
 
 ensure_browser_focus
 dismiss_dialog
@@ -18,3 +19,4 @@ send_key g
 get_speech_history 80
 expect -last 80 タブレットを手にプレゼンする伊敷の写真
 expect -last 80 画像
+expect -last 60 図

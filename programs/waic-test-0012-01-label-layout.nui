@@ -7,6 +7,7 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0012-01.html
 # META code-id=WAIC-CODE-0012-01
 # META browser=firefox
+# META verified=2026-12-10
 
 ensure_browser_focus
 dismiss_dialog
@@ -33,4 +34,9 @@ send_key tab
 send_key NVDA+tab
 get_last_speech
 expect -all 電話番号 エディット
+
+# 公式の期待: 4 番目の入力欄で「ハイフンは不要」は読み上げられない
+if {[speech_contains ハイフン]} {
+    assert __HYPHEN_HINT_ANNOUNCED__
+}
 

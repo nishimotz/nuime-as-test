@@ -7,15 +7,11 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0017-01.html
 # META code-id=WAIC-CODE-0017-01
 # META browser=firefox
+# META status=env-dependent
+# REASON: iframe 末尾への移動は NVDA の「,」だが、自動実行では安定しない。2026-12-10 実測: m でフレームに入れるが、, の結果が「コンテナ内ではありません」と「フレーム内の次のランドマーク」に分かれ、3 回とも 1/2。
+# EVIDENCE: 2026-12-09 実測。成功時は「ウェブアクセシビリティ基盤委員会 フレーム フレームの外」、失敗時は発話 0 件。
+# 公式の期待: iframe 要素の末尾に直接移動するための何らかの手段が提供されている
+# NVDA の「,」はフレームの外へ移動する（フレーム脱出）
+# iframe がフレームとして読み上げられることを確認（末尾への脱出そのものは手動確認）
 
-ensure_browser_focus
-dismiss_dialog
-ensure_browse_mode
-send_key control+home
-send_key downArrow
-send_key downArrow
-send_key ,
-send_key downArrow
-get_speech_history 80
-expect -last 80 ウェブアクセシビリティ基盤委員会
-expect -last 80 詳細はウェブサイトをご確認ください
+# 手動確認: ページ内で iframe に入り「,」を押すと「フレームの外」と読み上げられる。

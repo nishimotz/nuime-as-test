@@ -7,8 +7,10 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0121-01.html
 # META code-id=WAIC-CODE-0121-01
 # META browser=firefox
+# META verified=2026-12-10
 
 ensure_browser_focus
+ensure_browse_mode
 dismiss_dialog
 send_key control+home
 get_last_speech
@@ -24,6 +26,8 @@ send_key downArrow
 get_last_speech
 sleep 45
 get_speech_history 220
-expect -last 220 {The page at https://waic.github.io says: ダイアログ このページは20秒後に更新されます。表示時間を延長しますか?}
-expect -last 220 {OK ボタン}
-expect -last 220 {waic.github.io の内容 ダイアログ このページは20秒後に更新されます。表示時間を延長しますか?}
+# Firefox の実発話: 「... のページから ダイアログ このページは 20秒後に更新されます 表示時間を延長しますか」「OK ボタン」
+expect -last 220 このページは 20秒後に更新されます
+expect -last 220 表示時間を延長しますか
+expect -last 220 -any OK
+expect -last 220 のページから

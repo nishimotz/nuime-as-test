@@ -7,15 +7,18 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0047-01.html
 # META code-id=WAIC-CODE-0047-01
 # META browser=firefox
+# META verified=2026-12-10
 
 ensure_browser_focus
 dismiss_dialog
-ensure_focus_mode
+ensure_browse_mode
 send_key control+home
-send_key tab
+clear_speech_history
+send_key f
+ensure_focus_mode
 get_last_speech
 send_key tab
 get_last_speech
 get_speech_history 40
 expect -last 40 サイト内検索
-expect -last 40 検索
+expect -last 40 {検索 ボタン}

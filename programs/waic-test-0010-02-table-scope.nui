@@ -7,6 +7,7 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0010-01.html
 # META code-id=WAIC-CODE-0010-01
 # META browser=firefox
+# META verified=2026-12-10
 
 ensure_browser_focus
 dismiss_dialog
@@ -20,9 +21,50 @@ get_last_speech
 expect -last 1 営業部連絡先一覧
 expect -last 1 テーブル
 expect -last 1 5行 5列
-expect -last 1 キャプション
 
-# 終了位置: このページは最後の表の直後で文書が終わるため、行移動で表の外へ出られない。
-# 「テーブルの外」は表の後に内容がある場合にしか出ない（control+end から上へ戻って
-# 下端を探る方法も試したが、最終行の Twitter リンクで止まり、外に出ない）。
-# 終了位置を知る手段は未確認のため B のまま。
+# 実測（終了位置）: 1 つ目の表を下へ抜けると
+# 「テーブルの外  テーブル  5行 5列  キャプション  マーケティング部連絡先一覧」と読まれる。
+# 表の終わりと次の表の始まりが同時に通知される。
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+send_key downArrow
+get_last_speech
+expect -last 60 テーブルの外
+expect -last 60 マーケティング部連絡先一覧

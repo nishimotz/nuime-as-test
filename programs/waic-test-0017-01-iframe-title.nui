@@ -7,7 +7,7 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0017-01.html
 # META code-id=WAIC-CODE-0017-01
 # META browser=firefox
-# META status=env-dependent
+# META verified=2026-12-10
 
 ensure_browser_focus
 dismiss_dialog
@@ -15,19 +15,13 @@ ensure_browse_mode
 clear_speech_history
 
 send_key control+home
-# m が空振りすることがある（実測 1/5）。wait_speech はタイムアウトでプログラムを止めるため、
-# 発話を確認してから 2 回まで押し直す。
+# m が空振りすることがある（実測 1/5）。wait_speech は -on-timeout continue で
+# 時間切れを失敗にせず待機だけ終えるので、発話が出たかを確認して押し直せる（#1051）。
 send_key m
-get_speech_history 40
-if {![speech_contains フレーム]} {
+wait_speech -timeout 5 -last 5 -on-timeout continue フレーム
+if {![speech_contains -last 5 フレーム]} {
     send_key m
-    send_key NVDA+tab
-    get_speech_history 40
-}
-if {![speech_contains フレーム]} {
-    send_key m
-    send_key NVDA+tab
-    get_speech_history 40
+    wait_speech -timeout 5 -last 5 -on-timeout continue フレーム
 }
 get_speech_history 80
 expect -last 80 ウェブアクセシビリティ基盤委員会

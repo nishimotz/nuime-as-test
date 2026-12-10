@@ -14,9 +14,9 @@
 ensure_browser_focus
 ensure_browse_mode
 send_key control+home
+clear_speech_history
 send_key f
 ensure_focus_mode
-clear_speech_history
 get_last_speech
 expect 1番目の受取人の名字
 send_key tab

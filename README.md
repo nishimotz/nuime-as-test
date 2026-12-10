@@ -41,12 +41,12 @@ WAIC の「テスト手順（音声閲覧環境）」と「期待される結果
 
 現在のテストごとの区分は [docs/waic-verification-status.md](docs/waic-verification-status.md) に自動生成しています。
 
-テスト本体（WAIC の手順・期待）と支援技術の食い違い、および記述の見直し候補は [docs/as-test-review-notes.md](docs/as-test-review-notes.md) にまとめています。
-
 - **A 検証済み**: 手順と期待を実装し、実機で安定（`# META verified=` 付き、合格率 1.00）
 - **B 安定（浅い）**: 実行は安定しているが、順序・否定・回数・多段手順が未検証
 - **C 不安定**: 直近の反復で合格率 < 1.00（待ち・フォーカス・expect 設計の問題）
 - **D1/D2/D3**: `not-needed` / `known-gap` / `env-dependent`
+
+テスト本体（WAIC の手順・期待）と支援技術の食い違い、および記述の見直し候補は [docs/as-test-review-notes.md](docs/as-test-review-notes.md) にまとめています。
 
 「実行可能 106 ファイル」は「106 テストの適合を自動で判定できる」という意味ではありません。`expect` が通ったことは、公式の期待を満たすための証拠の 1 つです。
 

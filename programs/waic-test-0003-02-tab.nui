@@ -7,7 +7,9 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0003-02.html
 # META code-id=WAIC-CODE-0003-02
 # META browser=firefox
-# META verified=2026-12-10
+# 注意: 公式の手順は「Tab キーを押下」。ただし control+home から Tab を押すと
+# Firefox の chrome（タブバー等）へ抜ける実行があり、本文のフォームに到達しない。
+# ここでは f で先頭のフォーム部品へ移動してから Tab 順を検証している（到達経路が異なる）。
 
 # 公式の期待: テキストフィールド → 送信 → 携帯サイト → サイトマップ の順にフォーカスが移る
 # 実測（ブラウズモードで f → 先頭のフォーム部品に移動）:

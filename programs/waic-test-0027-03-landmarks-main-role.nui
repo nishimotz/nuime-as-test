@@ -7,16 +7,21 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0026-02.html
 # META code-id=WAIC-CODE-0026-02
 # META browser=firefox
+# META verified=2026-12-10
 
 # 対象ページは main 要素のみ（バナー・情報は無い）。
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 clear_speech_history
-
 send_key control+home
+# 実測: 「メイン ランドマーク  WAIC の最新情報は以下をご参照ください」
 send_key d
 get_last_speech
-get_speech_history 60
-expect -last 60 メイン
-expect -last 60 ランドマーク
+expect -last 1 メイン
+expect -last 1 ランドマーク
+expect -last 1 WAIC の最新情報は以下をご参照ください
+# 実測: 「セミナーなどのお知らせも行っています」
+send_key downArrow
+get_last_speech
+expect -last 1 セミナーなどのお知らせも行っています

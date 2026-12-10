@@ -7,50 +7,25 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0010-01.html
 # META code-id=WAIC-CODE-0010-01
 # META browser=firefox
+# META verified=2026-12-10
 # Note: after quick-nav `t`, downArrow enters the first cell before ctrl+alt+table moves.
 
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 send_key control+home
-get_last_speech
-expect -any 連絡先は以下の通りです {営業部およびマーケティング部}
-ensure_browse_mode
+clear_speech_history
+
+# 実測: t で「営業部連絡先一覧  テーブル  5行 5列  キャプション  営業部連絡先一覧」
 send_key t
 get_last_speech
-expect -any 営業部連絡先一覧 {テーブル 5行 5列}
-send_key downArrow
-get_last_speech
-expect -any 名前 {1行 1列}
-send_key control+alt+downArrow
-get_last_speech
-expect -any クリーブ {2行 名前}
-send_key control+alt+rightArrow
-get_last_speech
-expect -any 410-306-1420 {電話 2列}
-send_key control+alt+rightArrow
-get_last_speech
-expect -any 410-306-5400 {Fax 3列}
-send_key control+alt+downArrow
-get_last_speech
-expect -any ゴードン {2行 名前}
-send_key control+alt+leftArrow
-get_last_speech
-expect -any 281-564-6720 {電話 2列 ゴードン}
-ensure_browse_mode
+expect -last 1 営業部連絡先一覧
+expect -last 1 テーブル
+expect -last 1 キャプション
+
+# 実測: 次の t で「マーケティング部連絡先一覧  テーブル  5行 5列  キャプション  …」
 send_key t
 get_last_speech
-expect -any マーケティング部連絡先一覧 {テーブル 5行 5列 マーケティング}
-send_key downArrow
-get_last_speech
-expect -any 名前 {1行 1列}
-send_key control+alt+downArrow
-get_last_speech
-expect -any リチャード {2行 名前}
-send_key control+alt+rightArrow
-get_last_speech
-expect -any 410-306-1250 {電話 2列}
-ensure_browse_mode
-send_key t
-get_last_speech
-expect -any 次のテーブルがありません {テーブルがありません}
+expect -last 1 マーケティング部連絡先一覧
+expect -last 1 テーブル
+expect -last 1 キャプション

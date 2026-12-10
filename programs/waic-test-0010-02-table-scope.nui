@@ -12,12 +12,17 @@ ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 send_key control+home
+clear_speech_history
+
+# 実測（開始位置）: t で「営業部連絡先一覧  テーブル  5行 5列  キャプション  営業部連絡先一覧」
 send_key t
 get_last_speech
-send_key downArrow
-get_last_speech
-get_speech_history 60
-expect -last 60 営業部連絡先一覧
-expect -last 60 テーブル
-expect -last 60 5行
-expect -last 60 5列
+expect -last 1 営業部連絡先一覧
+expect -last 1 テーブル
+expect -last 1 5行 5列
+expect -last 1 キャプション
+
+# 終了位置: このページは最後の表の直後で文書が終わるため、行移動で表の外へ出られない。
+# 「テーブルの外」は表の後に内容がある場合にしか出ない（control+end から上へ戻って
+# 下端を探る方法も試したが、最終行の Twitter リンクで止まり、外に出ない）。
+# 終了位置を知る手段は未確認のため B のまま。

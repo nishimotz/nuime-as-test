@@ -12,12 +12,19 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
 clear_speech_history
+send_key control+home
 
-# 実測: section 内の h1 も NVDA は「レベル 1」と読む（公式は section の入れ子を
-# 見出しレベル 2..6 として期待している）。ここでは実測どおり 1 であることを固定し、
-# 公式との差は既知のギャップとして記録する。
+# 実測: control+home 直後は「見出し レベル 1 果物について」。
+# 続く h は 定義 / 野菜との違い / 実は果物ではないもの / スイカが野菜である理由 /
+# スイカの発見 / 人間と果物のかかわり を、いずれも「レベル 1」と読む。
+# 公式の期待は section の入れ子を見出しレベル 2〜6 として数える（廃止された
+# HTML アウトライン算法に基づく）。NVDA は HTML-AAM どおり h1 をレベル 1 と
+# 報告するため、この差は既知のギャップとして記録する。
+get_last_speech
+expect -last 1 レベル 1
+expect -last 1 果物について
+
 send_key h
 get_last_speech
 expect -last 1 定義
@@ -26,4 +33,24 @@ expect -last 1 レベル 1
 send_key h
 get_last_speech
 expect -last 1 野菜との違い
+expect -last 1 レベル 1
+
+send_key h
+get_last_speech
+expect -last 1 実は果物ではないもの
+expect -last 1 レベル 1
+
+send_key h
+get_last_speech
+expect -last 1 スイカが野菜である理由
+expect -last 1 レベル 1
+
+send_key h
+get_last_speech
+expect -last 1 スイカの発見
+expect -last 1 レベル 1
+
+send_key h
+get_last_speech
+expect -last 1 人間と果物のかかわり
 expect -last 1 レベル 1

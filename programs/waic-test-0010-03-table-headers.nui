@@ -20,9 +20,11 @@ send_key t
 get_last_speech
 expect -last 1 テーブル
 expect -last 1 5行 5列
+expect -last 1 営業部連絡先一覧
 
 # 実測: 次の t で「マーケティング部連絡先一覧  テーブル  5行 5列  キャプション …」
 send_key t
 get_last_speech
 expect -last 1 テーブル
 expect -last 1 5行 5列
+expect -last 1 マーケティング部連絡先一覧

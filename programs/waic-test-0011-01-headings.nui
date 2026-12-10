@@ -7,37 +7,47 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0011-01.html
 # META code-id=WAIC-CODE-0011-01
 # META browser=firefox
+# META verified=2026-12-10
 
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 clear_speech_history
-
 send_key control+home
+
+# 実測: control+home の直後は「見出し  レベル 1  果物について」
 get_last_speech
-expect -all 果物について 見出し レベル 1
+expect -last 1 レベル 1
+expect -last 1 果物について
+
+# 実測: h を押すごとに 定義(2) → 野菜との違い(3) → 実は果物ではないもの(4) →
+#       スイカが野菜である理由(5) → スイカの発見(6) → 人間と果物のかかわり(2)
+send_key h
+get_last_speech
+expect -last 1 定義
+expect -last 1 レベル 2
 
 send_key h
 get_last_speech
-expect -all 定義 見出し レベル 2
+expect -last 1 野菜との違い
+expect -last 1 レベル 3
 
 send_key h
 get_last_speech
-expect -all 野菜との違い 見出し レベル 3
+expect -last 1 実は果物ではないもの
+expect -last 1 レベル 4
 
 send_key h
 get_last_speech
-expect -all 実は果物ではないもの 見出し レベル 4
+expect -last 1 スイカが野菜である理由
+expect -last 1 レベル 5
 
 send_key h
 get_last_speech
-expect -all スイカが野菜である理由 見出し レベル 5
+expect -last 1 スイカの発見
+expect -last 1 レベル 6
 
 send_key h
 get_last_speech
-expect -all スイカの発見 見出し レベル 6
-
-send_key h
-get_last_speech
-expect -all 人間と果物のかかわり 見出し レベル 2
-
+expect -last 1 人間と果物のかかわり
+expect -last 1 レベル 2

@@ -7,15 +7,15 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0029-06.html
 # META code-id=WAIC-CODE-0029-06
 # META browser=firefox
+# META verified=2026-12-10
 
 ensure_browser_focus
+dismiss_dialog
+ensure_browse_mode
 send_key control+home
+clear_speech_history
+# 実測: 「閉じる  ボタン  このウィンドウを閉じると、入力された情報は破棄され、メインページに戻ります」
+send_key f
 get_last_speech
-
-send_key b
-get_last_speech
-
-get_speech_history 30
-expect -last 30 メインページへ戻る
-expect -last 30 -any 閉じる 破棄 メインページに戻ります
-send_key escape
+expect -last 1 閉じる
+expect -last 1 このウィンドウを閉じると、入力された情報は破棄され、メインページに戻ります

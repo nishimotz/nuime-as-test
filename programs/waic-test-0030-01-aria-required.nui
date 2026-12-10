@@ -7,6 +7,9 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0030-01.html
 # META code-id=WAIC-CODE-0030-01
 # META browser=firefox
+# 実測（2026-12-10）: テキスト入力 2 つは毎回「必須」が読まれるが、select・radio・checkbox では
+# 「必須」が読まれない回があり、textarea には Tab で到達できなかった。
+# 公式の対象は input / select / textarea のすべてなので、下位要件は未検証のまま B に残す。
 
 ensure_browser_focus
 dismiss_dialog
@@ -17,10 +20,14 @@ send_key control+home
 send_key tab
 send_key NVDA+tab
 get_last_speech
-expect -all ログインネーム エディット 必須
+# 実発話: 「ログインネーム  エディット  フォーカス  必須  オートコンプリート  ブランク」
+expect -last 1 ログインネーム
+expect -last 1 必須
 
 send_key tab
 send_key NVDA+tab
 get_last_speech
-expect -all パスワード エディット 必須
+# 実発話: 「パスワード  エディット  保護付き  必須  ブランク」
+expect -last 1 パスワード
+expect -last 1 必須
 

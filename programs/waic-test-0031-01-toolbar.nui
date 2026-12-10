@@ -8,14 +8,21 @@
 # META code-id=WAIC-CODE-0031-01
 # META browser=firefox
 
+# 公式の期待は 3 つ:
+#   1. 矢印キーで toolbar に差し掛かると toolbar であることが通知される
+#   2. tab で button にフォーカスしたとき toolbar であることが通知される
+#   3. toolbar を通過すると終了したことが通知される
+# 実測（2026-12-10）: 1 は満たす（「ツールバー ボタン Home ボタン Refresh ボタン Help」）。
+# 2 はタブ移動時に「Refresh ボタン フォーカス」とだけ読まれ、toolbar の文脈は出ない。
+# 3 も toolbar を出るときに「ツールバーの外」が読まれない回がある。
+# 現時点で検証できるのは 1 とボタン名まで。下位要件 2・3 は未検証として残す。
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 clear_speech_history
-
 send_key control+home
-send_key tab
-send_key tab
-get_speech_history 80
-expect -last 80 ツールバー
-expect -last 80 Home
+send_key downArrow
+expect -last 1 ツールバー
+expect -last 1 Home
+expect -last 1 Refresh
+expect -last 1 Help

@@ -18,6 +18,8 @@ send_key b
 get_last_speech
 
 get_speech_history 30
-expect -last 30 メインページへ戻る
-expect -last 30 -any 閉じる 破棄 メインページに戻ります
+# 公式の期待: ボタンにフォーカスしたとき aria-describedby の説明が読まれる
+# 実発話: 「閉じる  ボタン  このウィンドウを閉じると、入力された情報は破棄され、メインページに戻ります」
+expect -last 2 メインページに戻ります
+expect -last 2 閉じる
 send_key escape

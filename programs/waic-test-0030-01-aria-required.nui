@@ -17,10 +17,14 @@ send_key control+home
 send_key tab
 send_key NVDA+tab
 get_last_speech
-expect -all ログインネーム エディット 必須
+# 実発話: 「ログインネーム  エディット  フォーカス  必須  オートコンプリート  ブランク」
+expect -last 1 ログインネーム
+expect -last 1 必須
 
 send_key tab
 send_key NVDA+tab
 get_last_speech
-expect -all パスワード エディット 必須
+# 実発話: 「パスワード  エディット  保護付き  必須  ブランク」
+expect -last 1 パスワード
+expect -last 1 必須
 

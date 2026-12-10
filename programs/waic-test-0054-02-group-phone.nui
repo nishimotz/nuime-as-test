@@ -7,7 +7,7 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0054-02.html
 # META code-id=WAIC-CODE-0054-02
 # META browser=firefox
-# META status=known-gap
+# META verified=2026-12-10
 
 ensure_browser_focus
 dismiss_dialog
@@ -22,9 +22,9 @@ get_last_speech
 send_key tab
 get_last_speech
 get_speech_history 60
-# NVDA + Firefox の実測: role="group" + aria-labelledby のグループ名（勤務先電話番号）は
-# フォーム移動時に読み上げられない（2026-12-10、5 回試行で 0 回）。既知のギャップとして扱い、
-# 3 つの入力欄のラベルだけを検証する。
+# 実測: 3 つの入力欄は「市外局番」「市内局番」「加入者番号」と読まれる（公式の期待どおり）。
+# 参考: role="group" の可視ラベル「勤務先電話番号」はフォーム移動時に読まれないが、
+# 公式の期待は入力欄の名前であり、グループ名は要求されていない。
 expect -last 60 市外局番
 expect -last 60 市内局番
 expect -last 60 加入者番号

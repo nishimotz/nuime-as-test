@@ -12,19 +12,19 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-clear_speech_history
 send_key control+home
+clear_speech_history
 # 実測: 「フォントの選択  ボタン  このページで使用するフォントフェイスとサイズの選択」
 send_key f
 get_last_speech
 expect -last 1 フォントの選択
 expect -last 1 このページで使用するフォントフェイスとサイズの選択
-# 実測: 「色の選択  ボタン  フォーカス  このページで使用する色を選択」
+# 実測: 「色の選択  ボタン  このページで使用する色を選択」
 send_key b
 get_last_speech
 expect -last 1 色の選択
 expect -last 1 このページで使用する色を選択
-# 実測: 「その他のカスタマイズの選択  ボタン  フォーカス  このページで使われているレイアウトやスタイルをカスタマイズ」
+# 実測: 「その他のカスタマイズの選択  ボタン  このページで使われているレイアウトやスタイルをカスタマイズ」
 send_key b
 get_last_speech
 expect -last 1 その他のカスタマイズの選択

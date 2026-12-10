@@ -18,4 +18,6 @@ send_key control+home
 send_key f
 get_last_speech
 expect -last 1 名前
+# 「名前」だけなら本文の <p> でも一致するため、入力欄であることまで確認する
+expect -last 1 エディット
 expect -last 1 ちょっとした指示です

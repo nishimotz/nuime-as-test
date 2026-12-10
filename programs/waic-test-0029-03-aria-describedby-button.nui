@@ -19,12 +19,12 @@ send_key b
 get_last_speech
 expect -last 1 フォント
 expect -last 1 フォントフェイスとサイズの選択
-# 実測: 「色  ボタン  フォーカス  このページで使用する色を選択」
+# 実測: 「色  ボタン  このページで使用する色を選択」
 send_key b
 get_last_speech
 expect -last 1 色
 expect -last 1 このページで使用する色を選択
-# 実測: 「カスタマイズ  ボタン  フォーカス  このページで使われているレイアウトやスタイルをカスタマイズ」
+# 実測: 「カスタマイズ  ボタン  このページで使われているレイアウトやスタイルをカスタマイズ」
 send_key b
 get_last_speech
 expect -last 1 カスタマイズ

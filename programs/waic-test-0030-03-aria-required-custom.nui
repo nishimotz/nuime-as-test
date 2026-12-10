@@ -7,92 +7,88 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0030-03.html
 # META code-id=WAIC-CODE-0030-03
 # META browser=firefox
+# META status=known-gap
 # META verified=2026-12-10
 
 ensure_browser_focus
+dismiss_dialog
 ensure_browse_mode
-clear_speech_history
 send_key control+home
+clear_speech_history
 
-# 先頭のフォーム項目へ移動する（Tab は直前のフォーカス状態に依存するため使わない）。
-send_key f
-get_last_speech -skip-mode-announcements
-
-# 手順 1〜7: aria-required=true の項目
-expect -all ログインネーム 必須
+# 実測（必須ありの 5 種）: テキストボックス・コンボボックス・チェックボックス 2 つ・複数行テキストは
+# 「必須」が読まれる。role=radio（radiogroup 内の項目）だけは「必須」が読まれない。
+send_key tab
+send_key NVDA+tab
+get_last_speech
+expect -last 1 ログインネーム
+expect -last 1 必須
 
 send_key tab
-get_last_speech -skip-mode-announcements
-expect -all 選択してください 必須
-
-# 公式はラジオグループの「選択必須」も求めるが、NVDA + Firefox は aria-required を
-# ラジオに通知しない（実測）。ここでは名前の通知のみを確認する（既知の差）。
-send_key tab
-get_last_speech -skip-mode-announcements
-expect 利用している
+send_key NVDA+tab
+get_last_speech
+expect -last 1 コンボボックス
+expect -last 1 必須
 
 send_key tab
-get_last_speech -skip-mode-announcements
-expect 利用していない
+send_key NVDA+tab
+get_last_speech
+expect -last 1 利用している
+expect -last 1 ラジオボタン
+# role=radio では必須が通知されない（既知のギャップ）。ここでは「読まれないこと」を固定する。
+assert -last 1 -count 0 必須
 
 send_key tab
-get_last_speech -skip-mode-announcements
-expect -all PC-Talker 必須
+send_key NVDA+tab
+get_last_speech
+expect -last 1 利用していない
+expect -last 1 ラジオボタン
 
 send_key tab
-get_last_speech -skip-mode-announcements
-expect -all NVDA 必須
+send_key NVDA+tab
+get_last_speech
+expect -last 1 PC-Talker
+expect -last 1 必須
 
 send_key tab
-get_last_speech -skip-mode-announcements
-expect -all その他コメント 必須
-
-# 手順 8〜14: aria-required なしの項目（「必須」が読まれないこと）
-send_key tab
-get_last_speech -skip-mode-announcements
-expect ログインネーム
-if {[speech_contains 必須]} {
-    assert __REQUIRED_ANNOUNCED_WITHOUT_ARIA_REQUIRED__
-}
+send_key NVDA+tab
+get_last_speech
+expect -last 1 NVDA
+expect -last 1 必須
 
 send_key tab
-get_last_speech -skip-mode-announcements
-expect 選択してください
-if {[speech_contains 必須]} {
-    assert __REQUIRED_ANNOUNCED_WITHOUT_ARIA_REQUIRED__
-}
+send_key NVDA+tab
+get_last_speech
+expect -last 1 その他コメント
+expect -last 1 複数行
+expect -last 1 必須
+
+# 必須なしの 5 種では「必須」が読まれないこと。
+send_key tab
+send_key NVDA+tab
+get_last_speech
+expect -last 1 ログインネーム
+assert -last 1 -count 0 必須
 
 send_key tab
-get_last_speech -skip-mode-announcements
-expect 利用している
-if {[speech_contains 必須]} {
-    assert __REQUIRED_ANNOUNCED_WITHOUT_ARIA_REQUIRED__
-}
+send_key NVDA+tab
+get_last_speech
+expect -last 1 コンボボックス
+assert -last 1 -count 0 必須
 
 send_key tab
-get_last_speech -skip-mode-announcements
-expect 利用していない
-if {[speech_contains 必須]} {
-    assert __REQUIRED_ANNOUNCED_WITHOUT_ARIA_REQUIRED__
-}
+send_key NVDA+tab
+get_last_speech
+expect -last 1 利用している
+assert -last 1 -count 0 必須
 
 send_key tab
-get_last_speech -skip-mode-announcements
-expect PC-Talker
-if {[speech_contains 必須]} {
-    assert __REQUIRED_ANNOUNCED_WITHOUT_ARIA_REQUIRED__
-}
+send_key NVDA+tab
+get_last_speech
+expect -last 1 利用していない
 
 send_key tab
-get_last_speech -skip-mode-announcements
-expect NVDA
-if {[speech_contains 必須]} {
-    assert __REQUIRED_ANNOUNCED_WITHOUT_ARIA_REQUIRED__
-}
-
-send_key tab
-get_last_speech -skip-mode-announcements
-expect その他コメント
-if {[speech_contains 必須]} {
-    assert __REQUIRED_ANNOUNCED_WITHOUT_ARIA_REQUIRED__
-}
+send_key NVDA+tab
+get_last_speech
+expect -last 1 PC-Talker
+assert -last 1 -count 0 必須

@@ -17,10 +17,13 @@ clear_speech_history
 send_key f
 ensure_focus_mode
 get_last_speech
+expect -last 1 必須
 send_key tab
 get_last_speech
+expect -last 1 必須
 send_key tab
 get_last_speech
+expect -last 1 必須
 get_speech_history 80
 expect -last 80 ログインネーム
 expect -last 80 パスワード

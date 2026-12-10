@@ -14,13 +14,20 @@ dismiss_dialog
 ensure_browse_mode
 send_key control+home
 clear_speech_history
+# 最初の Tab は文書へ入るだけでフォーカスを動かさない。2 回目からが tabindex 順の先頭。
 send_key tab
 send_key tab
+get_last_speech
 send_key tab
+get_last_speech
 send_key tab
+get_last_speech
 send_key tab
+get_last_speech
 send_key tab
+get_last_speech
 send_key tab
+get_last_speech
 get_speech_history 80
 expect -last 80 リンク 4
 expect -last 80 リンク 3

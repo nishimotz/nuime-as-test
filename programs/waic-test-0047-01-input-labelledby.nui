@@ -21,4 +21,4 @@ send_key tab
 get_last_speech
 get_speech_history 40
 expect -last 40 サイト内検索
-expect -last 40 検索
+expect -last 40 {検索 ボタン}

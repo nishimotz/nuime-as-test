@@ -18,14 +18,16 @@ send_key f
 ensure_focus_mode
 get_last_speech
 
-# 公式の期待: 3 番目のチェックボックスで「定期借家」は読み上げられない
+send_key tab
+get_last_speech
+send_key tab
+get_last_speech
+
+# 公式の期待: 3 番目のチェックボックス（佐藤マンション）で「定期借家」は読み上げられない
+# speech_contains は直前の発話だけを見るため、3 番目を読んだ直後に判定する
 if {[speech_contains 定期借家]} {
     assert __TEIKI_SHAKUYA_ANNOUNCED__
 }
-send_key tab
-get_last_speech
-send_key tab
-get_last_speech
 get_speech_history 60
 expect -last 60 山田荘
 expect -last 60 田中アパート

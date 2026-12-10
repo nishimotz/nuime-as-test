@@ -22,5 +22,6 @@ expect -last 1 Home
 send_key NVDA+tab
 get_last_speech
 expect -last 1 Home
+expect -last 1 フォーカス
 expect -last 1 リンク
 expect -last 1 ウェブアクセシビリティ基盤委員会公式サイト

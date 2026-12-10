@@ -17,5 +17,5 @@ clear_speech_history
 # 実測: 「閉じる  ボタン  このウィンドウを閉じると、入力された情報は破棄され、メインページに戻ります」
 send_key f
 get_last_speech
-expect -last 1 閉じる
+expect -last 1 閉じる ボタン
 expect -last 1 このウィンドウを閉じると、入力された情報は破棄され、メインページに戻ります

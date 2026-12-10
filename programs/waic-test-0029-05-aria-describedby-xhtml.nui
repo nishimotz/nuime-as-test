@@ -17,13 +17,13 @@ clear_speech_history
 # 実測: 3 ボタンとも名前＋説明が 1 発話で読まれる
 send_key b
 get_last_speech
-expect -last 1 フォント
+expect -last 1 フォント ボタン
 expect -last 1 このページで使用するフォントフェイスとサイズの選択
 send_key b
 get_last_speech
-expect -last 1 色
+expect -last 1 色 ボタン
 expect -last 1 このページで使用する色を選択
 send_key b
 get_last_speech
-expect -last 1 カスタマイズ
+expect -last 1 カスタマイズ ボタン
 expect -last 1 このページで使われているレイアウトやスタイルをカスタマイズ

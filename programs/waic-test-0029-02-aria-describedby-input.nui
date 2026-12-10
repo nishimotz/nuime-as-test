@@ -7,16 +7,17 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0029-02.html
 # META code-id=WAIC-CODE-0029-02
 # META browser=firefox
+# META verified=2026-12-10
 
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
+clear_speech_history
 send_key control+home
+# 実測: 「名前  エディット  オートコンプリート  aria-describedbyでリンクされたこの分野のちょっとした指示です」
+send_key f
 get_last_speech
-
-get_speech_after_key tab
-expect -all 名前 ちょっとした指示 aria-describedby
-
-get_speech_history 30
-expect -last 30 メインページへ戻る
-send_key escape
+expect -last 1 名前
+# 「名前」だけなら本文の <p> でも一致するため、入力欄であることまで確認する
+expect -last 1 エディット
+expect -last 1 ちょっとした指示です

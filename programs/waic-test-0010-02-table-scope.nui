@@ -22,7 +22,7 @@ expect -last 1 営業部連絡先一覧
 expect -last 1 テーブル
 expect -last 1 5行 5列
 
-# 実測（終了位置）: 1 つ目の表を下へ抜けると
+# 実測（終了位置）: 1 つ目の表（5 行 × 5 列）を 26 回目の downArrow で抜けると
 # 「テーブルの外  テーブル  5行 5列  キャプション  マーケティング部連絡先一覧」と読まれる。
 # 表の終わりと次の表の始まりが同時に通知される。
 send_key downArrow
@@ -51,20 +51,6 @@ send_key downArrow
 send_key downArrow
 send_key downArrow
 send_key downArrow
-send_key downArrow
-send_key downArrow
-send_key downArrow
-send_key downArrow
-send_key downArrow
-send_key downArrow
-send_key downArrow
-send_key downArrow
-send_key downArrow
-send_key downArrow
-send_key downArrow
-send_key downArrow
-send_key downArrow
-send_key downArrow
 get_last_speech
-expect -last 60 テーブルの外
-expect -last 60 マーケティング部連絡先一覧
+expect -last 1 テーブルの外
+expect -last 1 マーケティング部連絡先一覧

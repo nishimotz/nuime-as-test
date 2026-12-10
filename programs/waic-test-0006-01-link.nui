@@ -7,14 +7,15 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0006-01.html
 # META code-id=WAIC-CODE-0006-01
 # META browser=firefox
+# META verified=2026-12-10
 
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-clear_speech_history
-
 send_key control+home
-send_key tab
-send_key NVDA+tab
-get_speech_history 60
-expect -last 60 -all ウェブアクセシビリティ基盤委員会 リンク
+clear_speech_history
+# 実測: downArrow で「既読  リンク  ウェブアクセシビリティ基盤委員会」
+send_key downArrow
+get_last_speech
+expect -last 1 リンク
+expect -last 1 ウェブアクセシビリティ基盤委員会

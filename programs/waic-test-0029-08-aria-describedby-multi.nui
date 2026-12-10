@@ -7,25 +7,28 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0029-08.html
 # META code-id=WAIC-CODE-0029-08
 # META browser=firefox
+# META verified=2026-12-10
 
 ensure_browser_focus
+dismiss_dialog
 ensure_browse_mode
 clear_speech_history
 send_key control+home
+# 実測: 「フォント  ボタン  このページで使用するフォントフェイスとサイズの選択  ボタンを押下しフォントを選択してください」
+send_key f
 get_last_speech
-expect -any フォント ボタンを押下しフォントを選択
-
-send_key tab
+expect -last 1 フォント
+expect -last 1 このページで使用するフォントフェイスとサイズの選択
+expect -last 1 ボタンを押下しフォントを選択してください
+# 実測: 「色  ボタン  フォーカス  このページで使用する色を選択  ボタンを押下し色を選択してください」
+send_key b
 get_last_speech
-expect -any フォント ボタンを押下しフォントを選択
-
-send_key tab
+expect -last 1 色
+expect -last 1 このページで使用する色を選択
+expect -last 1 ボタンを押下し色を選択してください
+# 実測: 「カスタマイズ  ボタン  フォーカス  このページで使われているレイアウトやスタイルをカスタマイズ  ボタンを押下しレイアウトやスタイルを選択してください」
+send_key b
 get_last_speech
-expect -any 色 ボタンを押下し色を選択
-
-send_key tab
-get_last_speech
-expect -any カスタマイズ ボタンを押下しレイアウト
-
-get_speech_history 40
-send_key escape
+expect -last 1 カスタマイズ
+expect -last 1 このページで使われているレイアウトやスタイルをカスタマイズ
+expect -last 1 ボタンを押下しレイアウトやスタイルを選択してください

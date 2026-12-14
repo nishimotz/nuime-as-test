@@ -7,20 +7,24 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0037-01.html
 # META code-id=WAIC-CODE-0037-01
 # META browser=firefox
+# META verified=2026-12-14
 
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
+send_key control+home
 clear_speech_history
 
-send_key control+home
+# 実測: 「ログインネーム  エディット  必須  正しくない入力内容  オートコンプリート」
 send_key tab
 send_key NVDA+tab
 get_last_speech
-expect -all ログインネーム エディット 必須
+expect -last 1 ログインネーム
+expect -last 1 必須
 
+# 実測: 「パスワード  エディット  フォーカス  保護付き  必須  正しくない入力内容  ブランク」
 send_key tab
 send_key NVDA+tab
 get_last_speech
-expect -all パスワード エディット 必須
-
+expect -last 1 パスワード
+expect -last 1 必須

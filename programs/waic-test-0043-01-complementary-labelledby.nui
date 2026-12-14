@@ -18,6 +18,6 @@ clear_speech_history
 # 実測: d で「トップニュース記事  補足情報 ランドマーク  トップニュース記事  見出し  レベル 1」
 send_key d
 get_last_speech
-expect -last 1 トップニュース記事
-expect -last 1 補足情報
+# ランドマーク名と領域名が隣接していること（名前なしの complementary と区別する）
+expect -last 1 {トップニュース記事  補足情報}
 expect -last 1 ランドマーク

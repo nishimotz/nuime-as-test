@@ -8,6 +8,8 @@
 # META code-id=WAIC-CODE-0040-01
 # META browser=firefox
 
+# 実測: 「タイムアウトの延長 分  エディット  フォーカス  オートコンプリート  20 選択」
+# 公式の「タイムアウトの延長20分」とは語順・空白が異なるため、この形では A にしない（B のまま）。
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode

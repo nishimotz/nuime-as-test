@@ -7,21 +7,32 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0003-04.html
 # META code-id=WAIC-CODE-0003-04
 # META browser=firefox
+# META verified=2026-12-14
 
 ensure_browser_focus
 dismiss_dialog
-ensure_focus_mode
+ensure_browse_mode
 send_key control+home
-send_key tab
+ensure_focus_mode
+clear_speech_history
+
+# 実測: フォーカスモードに入ると最初の tabindex=1 のリンクに当たる。
+# Tab ごとに NVDA+tab で確認すると リンク 1 → リンク 3 → リンク 2 → リンク 4。
+send_key NVDA+tab
 get_last_speech
+expect -last 1 リンク 1
+
 send_key tab
+send_key NVDA+tab
 get_last_speech
+expect -last 1 リンク 3
+
 send_key tab
+send_key NVDA+tab
 get_last_speech
+expect -last 1 リンク 2
+
 send_key tab
+send_key NVDA+tab
 get_last_speech
-get_speech_history 60
-expect -last 60 リンク 1
-expect -last 60 リンク 3
-expect -last 60 リンク 2
-expect -last 60 リンク 4
+expect -last 1 リンク 4

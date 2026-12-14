@@ -21,6 +21,7 @@ get_last_speech
 expect -last 2 ロイヤルパームホテル
 assert -last 2 見出し
 
+# ループは MaxWhileIterations（既定 100）で打ち切られ、超過時は実行が失敗する。
 while {![speech_contains お客様の声]} {
     send_key downArrow
 }

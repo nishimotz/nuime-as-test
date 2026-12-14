@@ -20,10 +20,12 @@ read_current_line
 get_last_speech
 expect -last 2 年次報告書 2016年度版
 
+# ループは MaxWhileIterations（既定 100）で打ち切られ、超過時は実行が失敗する。
 while {![speech_contains PDF]} {
     send_key downArrow
 }
 get_last_speech
 assert -last 2 PDF
+assert -last 2 リンク
 get_speech_history 20
 expect -last 20 2016年度版

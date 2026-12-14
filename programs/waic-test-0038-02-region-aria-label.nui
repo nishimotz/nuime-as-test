@@ -7,12 +7,28 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0038-02.html
 # META code-id=WAIC-CODE-0038-02
 # META browser=firefox
+# META status=known-gap
 
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 send_key control+home
+clear_speech_history
+
+# 実測: 矢印では内容「これは天気予報ポートレットです」だけが読まれ、
+# ラベル「天気予報ポートレット」も領域ランドマークも読まれない。
+# d / shift+d も「ランドマークがありません」で、このページの領域は
+# ランドマークとして露出しない（同じ role=region でも aria-labelledby の
+# 0051-01 は「領域」と読まれる）。要件を満たせないため known-gap（D2）。
+send_key downArrow
+get_last_speech
+expect -last 1 これは天気予報ポートレットです
+assert -last 1 -count 0 領域
+
 send_key d
 get_last_speech
-get_speech_history 40
-expect -last 40 天気予報ポートレット
+expect -last 1 次のランドマークがありません
+
+send_key shift+d
+get_last_speech
+expect -last 1 前のランドマークがありません

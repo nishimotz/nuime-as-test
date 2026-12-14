@@ -7,13 +7,20 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0019-01.html
 # META code-id=WAIC-CODE-0019-01
 # META browser=firefox
+# META verified=2026-12-14
 
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 send_key control+home
+clear_speech_history
+
+# 実測: Tab でリンクにフォーカスした状態でも、現在行は 1 行で
+# 「ウェブアクセシビリティ基盤委員会の詳細は  既読  リンク  こちら」。
+# リンクの行に親 li の文脈が含まれるため、フォーカスを移さずに目的が分かる。
 send_key tab
 read_current_line
-get_speech_history 60
-expect -last 60 こちら
-expect -last 60 ウェブアクセシビリティ基盤委員会
+get_last_speech
+expect -last 2 ウェブアクセシビリティ基盤委員会の詳細は
+expect -last 2 リンク
+expect -last 2 こちら

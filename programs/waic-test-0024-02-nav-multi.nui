@@ -19,10 +19,10 @@ clear_speech_history
 # 「ナビゲーション … ホーム」。d は nav を目標にしたジャンプ（注意点の除外に当たらない）。
 send_key d
 get_last_speech
-expect -last 2 ナビゲーション
-expect -last 2 組織
+expect -last 1 ナビゲーション
+expect -last 1 組織
 
 send_key d
 get_last_speech
-expect -last 2 ナビゲーション
-expect -last 2 ホーム
+expect -last 1 ナビゲーション
+expect -last 1 ホーム

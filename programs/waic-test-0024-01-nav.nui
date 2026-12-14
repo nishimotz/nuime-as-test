@@ -3,11 +3,11 @@
 # WAIC-TEST-0024-01: nav 要素
 # META nui-version=2
 # META test-id=WAIC-TEST-0024-01
+# META status=known-gap
 # META sc=1.3.1
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0024-01.html
 # META code-id=WAIC-CODE-0024-01
 # META browser=firefox
-# META verified=2026-12-14
 
 ensure_browser_focus
 dismiss_dialog
@@ -15,8 +15,12 @@ ensure_browse_mode
 send_key control+home
 clear_speech_history
 
-# 実測: d で「ナビゲーション  ランドマーク  リスト  3項目  ホーム  リンク …」。
-# さらに d で「次のランドマークがありません」となり、終了位置も分かる。
+# 実測: d で「ナビゲーション  ランドマーク  ホーム  リンク」と開始は分かる。
+# しかし nav の終了は読まれない。矢印で「お問い合わせ」の次（nav の外の
+# 「ニュース一覧」）へ進んでも「ナビゲーションの外」のような通知は無く、
+# 再度 d を押すと「次のランドマークがありません」が出るだけ（これは後続の
+# ランドマークが無いことの通知で、nav の終了位置ではない）。
+# 要件 2 を満たせないため known-gap（D2）とする。
 send_key d
 get_last_speech
 expect -last 2 ナビゲーション

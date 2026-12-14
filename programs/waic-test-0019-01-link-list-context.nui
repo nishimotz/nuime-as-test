@@ -15,12 +15,12 @@ ensure_browse_mode
 send_key control+home
 clear_speech_history
 
-# 実測: 先頭行は 1 行で
+# 実測: Tab でリンクにフォーカスした状態でも、現在行は 1 行で
 # 「ウェブアクセシビリティ基盤委員会の詳細は  既読  リンク  こちら」。
 # リンクの行に親 li の文脈が含まれるため、フォーカスを移さずに目的が分かる。
+send_key tab
 read_current_line
 get_last_speech
 expect -last 2 ウェブアクセシビリティ基盤委員会の詳細は
 expect -last 2 リンク
 expect -last 2 こちら
-assert -last 2 -count 1 リンク

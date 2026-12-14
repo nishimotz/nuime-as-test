@@ -7,13 +7,28 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0046-01.html
 # META code-id=WAIC-CODE-0046-01
 # META browser=firefox
+# META verified=2026-12-14
 
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 send_key control+home
-send_key g
+clear_speech_history
+
+# 実測: 「画像  ウェブアクセシビリティ基盤委員会」
+send_key downArrow
 get_last_speech
-get_speech_history 60
-expect -last 60 ウェブアクセシビリティ基盤委員会
-expect -last 60 画像
+expect -last 1 画像
+expect -last 1 ウェブアクセシビリティ基盤委員会
+
+# 実測: 「画像にはウェブアクセシビリティ基盤委員会 WAIC のロゴと Web Accessibility Infrastructure Committee」
+send_key downArrow
+get_last_speech
+expect -last 1 画像には
+expect -last 1 ロゴ
+expect -last 1 Web Accessibility Infrastructure Committee
+
+# 実測: 「ウェブアクセシビリティ基盤委員会 という文字が書かれています」
+send_key downArrow
+get_last_speech
+expect -last 1 という文字が書かれています

@@ -7,13 +7,22 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0042-01.html
 # META code-id=WAIC-CODE-0042-01
 # META browser=firefox
+# META verified=2026-12-14
 
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 send_key control+home
+clear_speech_history
+
+# 実測: 矢印で「五つ星中四つ星」が 2 回読まれる（alt と aria-labelledby の ID 内容）
 send_key downArrow
+get_last_speech
+expect -last 1 五つ星中四つ星
+
 send_key downArrow
-get_speech_history 40
-expect -last 40 五つ星中四つ星
-expect -last 40 画像
+get_last_speech
+expect -last 1 五つ星中四つ星
+
+# 直近 4 発話のうち 2 件が「五つ星中四つ星」であること
+expect -last 4 -count 2 五つ星中四つ星

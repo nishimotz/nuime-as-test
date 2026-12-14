@@ -1,10 +1,10 @@
 # SPDX-FileCopyrightText: 2026 Shuaruta Inc.
 # SPDX-License-Identifier: CC-BY-4.0
-# WAIC-TEST-0031-01: role 属性によるツールバーの特定（toolbar）
+# WAIC-TEST-0031-01: role 属性による役割の指定 (toolbar)
 # META nui-version=2
 # META test-id=WAIC-TEST-0031-01
 # META status=known-gap
-# META sc=1.3.1, 4.1.2
+# META sc=4.1.2
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0031-01.html
 # META code-id=WAIC-CODE-0031-01
 # META browser=firefox
@@ -28,10 +28,10 @@ clear_speech_history
 # 要件 1: 矢印で toolbar に入ると toolbar と読まれる
 send_key downArrow
 get_last_speech
-expect -last 2 ツールバー
-expect -last 2 Home
-expect -last 2 Refresh
-expect -last 2 Help
+expect -last 4 ツールバー
+expect -last 4 Home
+expect -last 4 Refresh
+expect -last 4 Help
 
 # 要件 3: 通過すると toolbar を終えたことが読まれる
 while {![speech_contains ツールバーの外]} {

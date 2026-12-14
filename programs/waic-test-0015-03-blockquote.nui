@@ -7,14 +7,26 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0015-03.html
 # META code-id=WAIC-CODE-0015-03
 # META browser=firefox
+# META verified=2026-12-14
 
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 send_key control+home
+clear_speech_history
+
+# 実測: 引用の行は「引用  吾輩は猫である 名前はまだ無い」、
+# 抜けると「引用の外  夏目漱石はこのほかにも …」と読まれる。
 send_key downArrow
+get_last_speech
+expect -last 2 引用
+expect -last 2 吾輩は猫である
+
 send_key downArrow
+get_last_speech
+expect -last 2 名前はまだ無い
+
 send_key downArrow
-get_speech_history 60
-expect -last 60 引用
-expect -last 60 吾輩は猫である
+get_last_speech
+expect -last 2 引用の外
+expect -last 2 夏目漱石

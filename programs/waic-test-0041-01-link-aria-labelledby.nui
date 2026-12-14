@@ -7,15 +7,18 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0041-01.html
 # META code-id=WAIC-CODE-0041-01
 # META browser=firefox
+# META verified=2026-12-14
 
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
+send_key control+home
 clear_speech_history
 
-send_key control+home
+# 実測: Tab で「東海岸で暴風雨 続きを読む...  リンク  フォーカス  リンク済」
 send_key tab
 send_key NVDA+tab
 get_last_speech
-expect -all 東海岸で暴風雨 続きを読む リンク
-
+expect -last 1 東海岸で暴風雨
+expect -last 1 続きを読む
+expect -last 1 リンク

@@ -12,9 +12,17 @@ ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 send_key control+home
+clear_speech_history
+
+# 実測: b でボタンへ移り、Enter でダイアログが出る
+# 「エラー  ダイアログ  従業員の生年月日が入社日以降になっています 生年月日と入社日を確認してください」
 send_key b
 send_key enter
-get_speech_history 60
-expect -last 60 エラー
-expect -last 60 従業員の生年月日
-expect -last 60 戻る
+get_speech_history 30
+expect -last 30 エラー
+expect -last 30 ダイアログ
+expect -last 30 従業員の生年月日
+expect -last 30 入社日を確認してください
+
+# NVDA は「ダイアログ」と読み、alertdialog 固有の「アラートダイアログ」とは言わない。
+# 要件 2（alertdialog ロールの判別）が満たせるかは未確認のため B のまま。

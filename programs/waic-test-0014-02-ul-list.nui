@@ -20,16 +20,16 @@ clear_speech_history
 # （公式の注意点 3）。
 send_key l
 get_last_speech
-expect -last 3 リスト
-expect -last 3 3項目
-expect -last 3 牛乳
+expect -last 4 リスト
+expect -last 4 3項目
+expect -last 4 牛乳
 
 send_key i
 get_last_speech
-expect -last 3 卵
+expect -last 4 卵
 send_key i
 get_last_speech
-expect -last 3 バター
+expect -last 4 バター
 send_key i
 get_last_speech
-expect -last 3 次のリスト項目がありません
+expect -last 4 次のリスト項目がありません

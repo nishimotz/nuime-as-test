@@ -3,11 +3,11 @@
 # WAIC-TEST-0024-01: nav 要素
 # META nui-version=2
 # META test-id=WAIC-TEST-0024-01
-# META status=known-gap
 # META sc=1.3.1
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0024-01.html
 # META code-id=WAIC-CODE-0024-01
 # META browser=firefox
+# META verified=2026-12-14
 
 ensure_browser_focus
 dismiss_dialog
@@ -15,18 +15,23 @@ ensure_browse_mode
 send_key control+home
 clear_speech_history
 
-# 実測: d で「ナビゲーション  ランドマーク  ホーム  リンク」と開始は分かる。
-# しかし nav の終了は読まれない。矢印で「お問い合わせ」の次（nav の外の
-# 「ニュース一覧」）へ進んでも「ナビゲーションの外」のような通知は無く、
-# 再度 d を押すと「次のランドマークがありません」が出るだけ（これは後続の
-# ランドマークが無いことの通知で、nav の終了位置ではない）。
-# 要件 2 を満たせないため known-gap（D2）とする。
+# 実測: d で「ナビゲーション  ランドマーク  ホーム  リンク」と開始が分かる。
+# 「,」（NVDA: コンテナの終了位置の先へ移動）で nav の外の「ニュース一覧  リンク」へ出て、
+# 上矢印で戻ると「ナビゲーション  ランドマーク  リンク  お問い合わせ」と
+# 再度ランドマーク名が読まれる。`,` が境界を越え、復帰時にランドマーク名が
+# 再通知されることで、開始・終了の両方が確認できる。
 send_key d
 get_last_speech
 expect -last 2 ナビゲーション
 expect -last 2 ランドマーク
 expect -last 2 ホーム
 
-send_key d
+send_key ,
 get_last_speech
-expect -last 2 次のランドマークがありません
+expect -last 2 ニュース一覧
+
+send_key upArrow
+get_last_speech
+expect -last 2 ナビゲーション
+expect -last 2 ランドマーク
+expect -last 2 お問い合わせ

@@ -18,6 +18,6 @@ clear_speech_history
 # 実測: k（リンク）で「ワシントンが経済成長を刺激する  全文表示  ページ内  リンク」。
 send_key k
 get_last_speech
-expect -last 2 ワシントンが経済成長を刺激する
-expect -last 2 全文表示
-expect -last 2 リンク
+expect -last 1 ワシントンが経済成長を刺激する
+expect -last 1 全文表示
+expect -last 1 リンク

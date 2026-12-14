@@ -7,54 +7,29 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0053-01.html
 # META code-id=WAIC-CODE-0053-01
 # META browser=firefox
+# META verified=2026-12-14
 
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 send_key control+home
+clear_speech_history
+
+# 実測: 先頭行「アイコンフォントA」→ ↓「star」→ ↓「アイコンフォントB」
+# → ↓「画像  Favorite」（role="img" aria-label="Favorite"）。
+read_current_line
 get_last_speech
+expect -last 1 アイコンフォントA
+
 send_key downArrow
 get_last_speech
+expect -last 1 star
+
 send_key downArrow
 get_last_speech
+expect -last 1 アイコンフォントB
+
 send_key downArrow
 get_last_speech
-send_key downArrow
-get_last_speech
-send_key downArrow
-get_last_speech
-send_key downArrow
-get_last_speech
-send_key downArrow
-get_last_speech
-send_key downArrow
-get_last_speech
-send_key downArrow
-get_last_speech
-send_key downArrow
-get_last_speech
-send_key downArrow
-get_last_speech
-send_key downArrow
-get_last_speech
-send_key downArrow
-get_last_speech
-send_key downArrow
-get_last_speech
-send_key downArrow
-get_last_speech
-send_key downArrow
-get_last_speech
-send_key downArrow
-get_last_speech
-send_key downArrow
-get_last_speech
-send_key downArrow
-get_last_speech
-send_key downArrow
-get_speech_history 160
-expect -last 160 アイコンフォントA
-expect -last 160 star
-expect -last 160 アイコンフォントB
-# NVDA 発話は「画像  Favorite」（画像と Favorite の間が二重スペース）のため -any Favorite を併用
-expect -last 160 -any Favorite {画像 Favorite}
+expect -last 1 画像
+expect -last 1 Favorite

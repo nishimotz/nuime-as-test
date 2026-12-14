@@ -7,22 +7,29 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0014-02.html
 # META code-id=WAIC-CODE-0014-02
 # META browser=firefox
+# META verified=2026-12-14
 
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 send_key control+home
+clear_speech_history
+
+# 実測: l（リスト）で「リスト  3項目    牛乳」、i（リスト項目）で 卵・バター、
+# さらに進むと「次のリスト項目がありません」。項目移動が要件 3 の手段になる
+# （公式の注意点 3）。
 send_key l
 get_last_speech
+expect -last 3 リスト
+expect -last 3 3項目
+expect -last 3 牛乳
+
 send_key i
 get_last_speech
+expect -last 3 卵
 send_key i
 get_last_speech
+expect -last 3 バター
 send_key i
 get_last_speech
-get_speech_history 80
-expect -last 80 リスト
-expect -last 80 3項目
-expect -last 80 牛乳
-expect -last 80 卵
-expect -last 80 バター
+expect -last 3 次のリスト項目がありません

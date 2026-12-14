@@ -24,9 +24,12 @@ expect -last 2 吾輩は猫である
 
 send_key downArrow
 get_last_speech
-expect -last 2 名前はまだ無い
+expect -last 1 どこで生れたか
 
-send_key downArrow
+# 折り返しに依存しないよう、引用の外に出るまで進む（上限は MaxWhileIterations）。
+while {![speech_contains 引用の外]} {
+    send_key downArrow
+}
 get_last_speech
-expect -last 2 引用の外
-expect -last 2 夏目漱石
+expect -last 1 引用の外
+expect -last 1 夏目漱石

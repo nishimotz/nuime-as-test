@@ -18,6 +18,7 @@ clear_speech_history
 # 実測: Tab で「続きを読む...  既読  リンク」、NVDA+tab で
 # 「続きを読む...  リンク  フォーカス  既読  リンク済」
 send_key tab
+get_last_speech
 send_key NVDA+tab
 get_last_speech
 expect -last 1 続きを読む
@@ -28,3 +29,8 @@ send_key NVDA+upArrow
 get_last_speech
 expect -last 1 JIS X 8341-3
 expect -last 1 改正されました
+# フォーカスがリンクに残っていること
+send_key NVDA+tab
+get_last_speech
+expect -last 1 続きを読む
+expect -last 1 リンク

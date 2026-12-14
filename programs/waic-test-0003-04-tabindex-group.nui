@@ -16,7 +16,8 @@ send_key control+home
 ensure_focus_mode
 clear_speech_history
 
-# 実測: フォーカスモードに入ると最初の tabindex=1 のリンクに当たる。
+# 実測: 毎回のナビゲーション直後でも、フォーカスモードに入ると最初の
+# tabindex=1 のリンクに当たる（5/5）。
 # Tab ごとに NVDA+tab で確認すると リンク 1 → リンク 3 → リンク 2 → リンク 4。
 send_key NVDA+tab
 get_last_speech

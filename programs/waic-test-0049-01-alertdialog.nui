@@ -19,10 +19,11 @@ clear_speech_history
 send_key b
 send_key enter
 get_speech_history 30
-expect -last 30 エラー
-expect -last 30 ダイアログ
 expect -last 30 従業員の生年月日
 expect -last 30 入社日を確認してください
 
 # NVDA は「ダイアログ」と読み、alertdialog 固有の「アラートダイアログ」とは言わない。
+
+# 「エラー」「ダイアログ」はトリガーのボタン名（エラーメッセージが含まれるアラートダイアログを
+# 表示する ボタン）にも含まれるため判定に使わない。ダイアログ本文だけを確認する。
 # 要件 2（alertdialog ロールの判別）が満たせるかは未確認のため B のまま。

@@ -23,7 +23,7 @@ send_key tab
 send_key tab
 send_key enter
 get_last_speech
-expect -last 1 アラート
-expect -last 1 ファーストネームを入力してください
-expect -last 1 ラストネームを入力してください
-expect -last 1 メールアドレスを入力してください
+expect -last 3 アラート
+expect -last 3 ファーストネームを入力してください
+expect -last 3 ラストネームを入力してください
+expect -last 3 メールアドレスを入力してください

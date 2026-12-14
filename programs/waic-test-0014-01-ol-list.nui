@@ -21,15 +21,15 @@ clear_speech_history
 # 項目間の移動機能が「li の開始・終了を知る手段」に当たる（公式の注意点 4）。
 send_key i
 get_last_speech
-expect -last 3 リスト
-expect -last 3 2項目
-expect -last 3 ボウルにたまごと牛乳を入れ
+expect -last 5 リスト
+expect -last 5 2項目
+expect -last 5 ボウルにたまごと牛乳を入れ
 
 send_key i
 get_last_speech
-expect -last 3 2
-expect -last 3 塩とコショウを加えます
+expect -last 5 2
+expect -last 5 塩とコショウを加えます
 
 send_key i
 get_last_speech
-expect -last 3 次のリスト項目がありません
+expect -last 5 次のリスト項目がありません

@@ -7,6 +7,7 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0030-01.html
 # META code-id=WAIC-CODE-0030-01
 # META browser=firefox
+# META status=known-gap
 # 実測（2026-12-10）: テキスト入力 2 つは毎回「必須」が読まれるが、select・radio・checkbox では
 # 「必須」が読まれない回があり、textarea には Tab で到達できなかった。
 # 公式の対象は input / select / textarea のすべてなので、下位要件は未検証のまま B に残す。
@@ -14,20 +15,62 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
+send_key control+home
 clear_speech_history
 
-send_key control+home
-send_key tab
-send_key NVDA+tab
+# 実測: f（フォーム項目）で 10 個のコントロールを順に確認。
+#  1 ログインネーム  エディット  必須
+#  2 パスワード  エディット  保護付き  必須
+#  3 利用しているOS PC  コンボボックス  必須
+#  4 利用しているOS モバイル  コンボボックス  必須
+#  5 スクリーンリーダーの利用状況  グループ  利用している  ラジオボタン（必須は読まれない）
+#  6 利用していない  ラジオボタン（必須は読まれない）
+#  7 PC-Talker  チェックボックス  必須
+#  8 NVDA  チェックボックス  必須
+#  9 その他コメント  エディット  必須  複数行
+# 10 次へ  ボタン
+# fieldset の aria-required はラジオ項目に伝わらないため、要件を満たせず known-gap（D2）。
+send_key f
 get_last_speech
-# 実発話: 「ログインネーム  エディット  フォーカス  必須  オートコンプリート  ブランク」
-expect -last 1 ログインネーム
-expect -last 1 必須
+expect -last 2 ログインネーム
+expect -last 2 必須
 
-send_key tab
-send_key NVDA+tab
+send_key f
 get_last_speech
-# 実発話: 「パスワード  エディット  保護付き  必須  ブランク」
-expect -last 1 パスワード
-expect -last 1 必須
+expect -last 2 パスワード
+expect -last 2 必須
 
+send_key f
+get_last_speech
+expect -last 2 コンボボックス
+expect -last 2 必須
+
+send_key f
+get_last_speech
+expect -last 2 コンボボックス
+expect -last 2 必須
+
+send_key f
+get_last_speech
+expect -last 2 ラジオボタン
+assert -last 1 -count 0 必須
+
+send_key f
+get_last_speech
+expect -last 2 ラジオボタン
+
+send_key f
+get_last_speech
+expect -last 2 チェックボックス
+expect -last 2 必須
+
+send_key f
+get_last_speech
+expect -last 2 チェックボックス
+expect -last 2 必須
+
+send_key f
+get_last_speech
+expect -last 2 その他コメント
+expect -last 2 必須
+expect -last 2 複数行

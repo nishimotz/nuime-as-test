@@ -7,13 +7,17 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0043-01.html
 # META code-id=WAIC-CODE-0043-01
 # META browser=firefox
+# META verified=2026-12-14
 
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 send_key control+home
+clear_speech_history
+
+# 実測: d で「トップニュース記事  補足情報 ランドマーク  トップニュース記事  見出し  レベル 1」
 send_key d
 get_last_speech
-get_speech_history 40
-expect -last 40 トップニュース記事
-expect -last 40 補足
+# ランドマーク名と領域名が隣接していること（名前なしの complementary と区別する）
+expect -last 1 {トップニュース記事  補足情報}
+expect -last 1 ランドマーク

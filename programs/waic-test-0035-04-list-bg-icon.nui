@@ -18,13 +18,13 @@ clear_speech_history
 # 実測: k（リンク）で「ホーム  リンク」、次が「会社概要  リンク」。
 # どちらも画像に関する情報は付かない。
 send_key k
-get_last_speech
-expect -last 1 ホーム
+get_speech_history 10
+expect -last 10 ホーム
 expect -last 1 リンク
-assert -last 1 -count 0 画像
+assert -last 10 -count 0 画像
 
 send_key k
-get_last_speech
-expect -last 1 会社概要
+get_speech_history 10
+expect -last 10 会社概要
 expect -last 1 リンク
-assert -last 1 -count 0 画像
+assert -last 10 -count 0 画像

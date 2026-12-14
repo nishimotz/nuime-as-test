@@ -7,14 +7,18 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0047-02.html
 # META code-id=WAIC-CODE-0047-02
 # META browser=firefox
+# META verified=2026-12-14
 
 ensure_browser_focus
 dismiss_dialog
-ensure_focus_mode
+ensure_browse_mode
 send_key control+home
+clear_speech_history
+
+# 実測: Tab で「旅行の日数  スライダー  15  フォーカス」
 send_key tab
+send_key NVDA+tab
 get_last_speech
-get_speech_history 40
-expect -last 40 旅行の日数
-expect -last 40 スライダー
-expect -last 40 15
+expect -last 1 旅行の日数
+expect -last 1 スライダー
+expect -last 1 15

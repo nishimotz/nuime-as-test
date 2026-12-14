@@ -12,13 +12,23 @@ ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 send_key control+home
-send_key h
+clear_speech_history
+
+# 実測: 先頭行は「見出し レベル 2 ロイヤルパームホテル」。そこから下へ進むと
+# 「リスト 5項目 ... リンク お客様の声」で、リンク行自体にホテル名は出ない。
+read_current_line
 get_last_speech
-send_key tab
-send_key tab
-send_key tab
-send_key tab
+expect -last 2 ロイヤルパームホテル
+assert -last 2 見出し
+
+# ループは MaxWhileIterations（既定 100）で打ち切られ、超過時は実行が失敗する。
+while {![speech_contains お客様の声]} {
+    send_key downArrow
+}
 get_last_speech
-get_speech_history 80
-expect -last 80 ロイヤルパームホテル
-expect -last 80 お客様の声
+assert -last 2 お客様の声
+
+# 2 つ目のリストにも同じ「お客様の声」があるため、直前の見出しが
+# ロイヤルパームホテルであることを履歴で確認する。
+get_speech_history 20
+expect -last 20 ロイヤルパームホテル

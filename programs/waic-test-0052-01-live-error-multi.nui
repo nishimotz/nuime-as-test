@@ -21,14 +21,16 @@ send_key tab
 send_key tab
 send_key tab
 send_key tab
+get_last_speech
+assert -last 2 送信
 send_key enter
 get_last_speech
-expect -last 2 必須の入力欄すべてに入力してから再送信してください
+expect -last 3 必須の入力欄すべてに入力してから再送信してください
 
 # 次に入力欄へ戻ると「氏名  必須  エディット  フォーカス  正しくない入力内容 …」。
 send_key control+home
 send_key tab
 get_last_speech
-expect -last 2 氏名
-expect -last 2 必須
-expect -last 2 正しくない入力内容
+expect -last 3 氏名
+expect -last 3 必須
+expect -last 3 正しくない入力内容

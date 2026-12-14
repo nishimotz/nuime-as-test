@@ -7,13 +7,20 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0002-01.html
 # META code-id=WAIC-CODE-0002-01
 # META browser=firefox
+# META verified=2026-12-14
 
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 send_key control+home
-send_key tab
+clear_speech_history
+
+# 実測: 1 行で「既読  リンク  画像  ウェブアクセシビリティ基盤委員会   公式サイト」。
+# 画像の代替テキストとリンクテキストが続けて読まれ、リンクは 1 つ。
+send_key downArrow
 get_last_speech
-get_speech_history 30
-expect -last 30 ウェブアクセシビリティ基盤委員会
-expect -last 30 公式サイト
+expect -last 2 リンク
+expect -last 2 画像
+expect -last 2 ウェブアクセシビリティ基盤委員会
+expect -last 2 公式サイト
+assert -last 2 -count 1 リンク

@@ -7,16 +7,32 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0025-02.html
 # META code-id=WAIC-CODE-0025-02
 # META browser=firefox
+# META verified=2026-12-14
 
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 send_key control+home
+clear_speech_history
+
+# 実測:
+#   「図  画像  タブレットを手にプレゼンする伊敷の写真」      … figure であること（要件 1）
+#   「キャプション  セッション 1の様子」                        … figcaption の区別（要件 3）
+#   「キャプションの外  図の外  今後の WAIC セミナー…」        … 終了（要件 2）
+# 公式の表記は「セッション1の様子」だが、NVDA はかなと数字の間に空白を入れて
+# 「セッション 1の様子」と読むため、2 語に分けて assert する。
 send_key downArrow
+get_last_speech
+expect -last 2 図
+expect -last 2 画像
+expect -last 2 タブレットを手にプレゼンする伊敷の写真
+
 send_key downArrow
+get_last_speech
+expect -last 2 キャプション
+expect -last 2 セッション
+expect -last 2 1の様子
+
 send_key downArrow
-send_key downArrow
-send_key downArrow
-get_speech_history 80
-expect -last 80 タブレット
-expect -last 80 -all キャプション セッション の様子
+get_last_speech
+expect -last 2 図の外

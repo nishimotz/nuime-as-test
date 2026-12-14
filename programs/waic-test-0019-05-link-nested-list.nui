@@ -12,11 +12,18 @@ ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 send_key control+home
-send_key downArrow
+clear_speech_history
+
+# 実測: 先頭行は「年次報告書 2016年度版」。1 回下へ進むとネストしたリストの
+# 「リンク (HTML)」、その次が「リンク (PDF)」で、リンク行には年度が出ない。
+read_current_line
 get_last_speech
-send_key tab
-send_key tab
+expect -last 2 年次報告書 2016年度版
+
+while {![speech_contains PDF]} {
+    send_key downArrow
+}
 get_last_speech
-get_speech_history 80
-expect -last 80 年次報告書 2016年度版
-expect -last 80 PDF
+assert -last 2 PDF
+get_speech_history 20
+expect -last 20 2016年度版

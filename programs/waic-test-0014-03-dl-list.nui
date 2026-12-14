@@ -12,16 +12,28 @@ ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 send_key control+home
+clear_speech_history
+
+# 実測: l で「リスト  7項目  略語  abbreviation」、i で次の dt「ASCII アート  ASCII art」。
+# さらに downArrow で dd の行「文字やグリフの空間的配置によって作られた図画 …」が読まれ、
+# 次の downArrow で次の dt「点滅  blinking」に移る。dd は行としては分かるが、
+# 「定義」などのロールは読まれない（要件 4 は手段として弱いため B のまま）。
+# なお「7項目」は NVDA が dt と dd を合わせて数えた値（公式の dt は 3 個）。
+# dd 行の ↓ は折り返しに依存するため、ウィンドウ幅を変えた場合は再確認が必要。
 send_key l
 get_last_speech
+expect -last 4 リスト
+expect -last 4 7項目
+expect -last 4 略語
+
+send_key i
+get_last_speech
+expect -last 4 ASCII アート
+
 send_key downArrow
+get_last_speech
+expect -last 4 文字やグリフの空間的配置
+
 send_key downArrow
-send_key downArrow
-send_key downArrow
-send_key downArrow
-send_key downArrow
-send_key downArrow
-get_speech_history 120
-expect -last 120 略語
-expect -last 120 ASCII
-expect -last 120 点滅
+get_last_speech
+expect -last 4 点滅

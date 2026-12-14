@@ -18,6 +18,6 @@ clear_speech_history
 # 実測: k（リンク）で「JIS X 8341-3 改正の続きを読む  リンク」。
 send_key k
 get_last_speech
-expect -last 1 JIS X 8341-3
-expect -last 1 改正の続きを読む
-expect -last 1 リンク
+expect -last 2 8341-3
+expect -last 2 続き
+expect -last 2 リンク

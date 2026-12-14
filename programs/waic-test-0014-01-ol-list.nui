@@ -7,24 +7,29 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0014-01.html
 # META code-id=WAIC-CODE-0014-01
 # META browser=firefox
+# META verified=2026-12-14
 
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
+send_key control+home
 clear_speech_history
 
-send_key control+home
-send_key downArrow
-send_key downArrow
-send_key downArrow
-send_key downArrow
-get_speech_history 80
-# 公式の期待: リストであること・項目数・開始/終了・各項目の番号が分かる
-# 実発話: 「リスト  2項目  1  ボウルに…」「2  塩と…」「リストの外  材料については…」
-# 下から戻る方法でも「リスト  2項目  2  塩とコショウを加えます」と読まれ、リストであることと
-# 項目数は末尾からも確認できる。ただし li 各項目の開始・終了は未検証のため B のまま。
-expect -last 80 {リスト 2項目}
-expect -last 80 {1 ボウルにたまごと牛乳を入れ}
-expect -last 80 {2 塩とコショウを加えます}
-expect -last 80 {リストの外}
-expect -last 80 オムレツの材料
+# 実測: i（リスト項目）で 1 項目目へ移ると
+# 「リスト  2項目  1  ボウルにたまごと牛乳を入れ、混ぜます」
+# もう一度 i で 2 項目目、さらに進むと「次のリスト項目がありません」。
+# 項目間の移動機能が「li の開始・終了を知る手段」に当たる（公式の注意点 4）。
+send_key i
+get_last_speech
+expect -last 3 リスト
+expect -last 3 2項目
+expect -last 3 ボウルにたまごと牛乳を入れ
+
+send_key i
+get_last_speech
+expect -last 3 2
+expect -last 3 塩とコショウを加えます
+
+send_key i
+get_last_speech
+expect -last 3 次のリスト項目がありません

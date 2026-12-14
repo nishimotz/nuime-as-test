@@ -19,8 +19,8 @@ clear_speech_history
 # 画像の代替テキストとリンクテキストが続けて読まれ、リンクは 1 つ。
 send_key downArrow
 get_last_speech
-expect -last 2 リンク
-expect -last 2 画像
-expect -last 2 ウェブアクセシビリティ基盤委員会
-expect -last 2 公式サイト
-assert -last 2 -count 1 リンク
+expect -last 1 リンク
+expect -last 1 画像
+expect -last 1 ウェブアクセシビリティ基盤委員会
+expect -last 1 公式サイト
+assert -last 1 -count 1 リンク

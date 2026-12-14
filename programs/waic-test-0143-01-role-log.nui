@@ -23,7 +23,9 @@ get_last_speech
 expect -last 3 あなた
 expect -last 3 こんにちわ
 
-# すぐ続けて、ボタンの後に続くリンクへ移動する。
+# 自動返信の間隔（2 秒）に近いタイミングまで待ってからリンクへ移り、
+# 通知の競合が起きる状況で読めることを確認する。
+sleep 1500
 ensure_browse_mode
 send_key k
 get_last_speech

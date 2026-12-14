@@ -4,8 +4,8 @@
 
 ## 集計
 
-- A 検証済み（安定・深い）: **69**
-- B 安定（浅い）: **27**
+- A 検証済み（安定・深い）: **70**
+- B 安定（浅い）: **26**
 - C 不安定: **0**
 - D1 not-needed: **10**
 - D2 known-gap: **10**
@@ -29,7 +29,7 @@ pwsh -File .\tools\stability-check.ps1 -Suite waic -Repeat 2 -Browsers firefox -
 pwsh -File .\tools\gen-waic-status.ps1 -StabilityJson .\logs\stability-<timestamp>\stability.json
 ```
 
-### A. 検証済み（安定・深い）（69）
+### A. 検証済み（安定・深い）（70）
 
 - [x] `WAIC-TEST-0001-01`
 - [x] `WAIC-TEST-0001-02`
@@ -61,6 +61,7 @@ pwsh -File .\tools\gen-waic-status.ps1 -StabilityJson .\logs\stability-<timestam
 - [x] `WAIC-TEST-0018-01`
 - [x] `WAIC-TEST-0018-02`
 - [x] `WAIC-TEST-0018-03`
+- [x] `WAIC-TEST-0019-01`
 - [x] `WAIC-TEST-0019-02`
 - [x] `WAIC-TEST-0019-03`
 - [x] `WAIC-TEST-0022-01`
@@ -101,14 +102,13 @@ pwsh -File .\tools\gen-waic-status.ps1 -StabilityJson .\logs\stability-<timestam
 - [x] `WAIC-TEST-0089-01`
 - [x] `WAIC-TEST-0121-01`
 
-### B. 安定（浅い）（27）
+### B. 安定（浅い）（26）
 
 - [ ] `WAIC-TEST-0003-02`
 - [ ] `WAIC-TEST-0003-04`
 - [ ] `WAIC-TEST-0013-01`
 - [ ] `WAIC-TEST-0014-03`
 - [ ] `WAIC-TEST-0015-03`
-- [ ] `WAIC-TEST-0019-01`
 - [ ] `WAIC-TEST-0019-04`
 - [ ] `WAIC-TEST-0019-05`
 - [ ] `WAIC-TEST-0024-01`

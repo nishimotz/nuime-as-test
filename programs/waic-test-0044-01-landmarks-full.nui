@@ -23,7 +23,7 @@ expect -last 1 レベル 1
 # 実測: 以降 d で 検索 → ナビゲーション → メイン → 補足情報 → コンテンツ情報
 send_key d
 get_last_speech
-expect -last 1 検索
+expect -last 1 -all 検索 ランドマーク
 expect -last 1 サイト検索
 
 send_key d
@@ -40,7 +40,9 @@ expect -last 1 オタワ
 send_key d
 get_last_speech
 expect -last 1 補足情報
+expect -last 1 ここに広告
 
 send_key d
 get_last_speech
 expect -last 1 コンテンツ情報
+expect -last 1 フリーダムカンパニー

@@ -24,9 +24,10 @@ expect -last 1 画像
 expect -last 1 ロゴ
 expect -last 1 Web Accessibility Infrastructure Committee
 
-# 実測: 画像の 2 行あとで、直後の段落の文言が読まれる
-send_key downArrow
-send_key downArrow
+# 実測: 画像の後に、直後の段落の文言が読まれる（行数はレイアウト依存なので、出るまで進む）
+while {![speech_contains という文字が書かれています]} {
+    send_key downArrow
+}
 get_last_speech
 expect -last 1 ウェブアクセシビリティ基盤委員会
 expect -last 1 という文字が書かれています

@@ -7,13 +7,22 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0024-01.html
 # META code-id=WAIC-CODE-0024-01
 # META browser=firefox
+# META verified=2026-12-14
 
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
+send_key control+home
 clear_speech_history
 
-send_key control+home
+# 実測: d で「ナビゲーション  ランドマーク  リスト  3項目  ホーム  リンク …」。
+# さらに d で「次のランドマークがありません」となり、終了位置も分かる。
 send_key d
-get_speech_history 80
-expect -last 80 -all ナビゲーション ランドマーク ホーム
+get_last_speech
+expect -last 2 ナビゲーション
+expect -last 2 ランドマーク
+expect -last 2 ホーム
+
+send_key d
+get_last_speech
+expect -last 2 次のランドマークがありません

@@ -15,7 +15,7 @@ ensure_browse_mode
 send_key control+home
 clear_speech_history
 
-# 実測: 矢印で「五つ星中四つ星」が 2 回読まれる（alt と aria-labelledby の ID 内容）
+# 実測: 矢印で「五つ星中四つ星」が 2 回読まれる（role=img の名前と、参照先 ID の内容）
 send_key downArrow
 get_last_speech
 expect -last 1 五つ星中四つ星

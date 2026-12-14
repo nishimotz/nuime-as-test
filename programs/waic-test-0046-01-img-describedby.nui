@@ -24,10 +24,14 @@ expect -last 1 画像
 expect -last 1 ロゴ
 expect -last 1 Web Accessibility Infrastructure Committee
 
-# 実測: 画像の後に、直後の段落の文言が読まれる（行数はレイアウト依存なので、出るまで進む）
-while {![speech_contains という文字が書かれています]} {
+# 実測: 画像の行を離れた後、直後の段落は
+# 「ウェブアクセシビリティ基盤委員会 という文字が書かれています」とだけ読まれる。
+# 画像の説明文にも同じ語尾が含まれるため、段落の行そのものの完全一致で判定する。
+send_key downArrow
+while {![speech_matches {ウェブアクセシビリティ基盤委員会 という文字が書かれています}]} {
     send_key downArrow
 }
 get_last_speech
-expect -last 1 ウェブアクセシビリティ基盤委員会
-expect -last 1 という文字が書かれています
+if {![speech_matches {ウェブアクセシビリティ基盤委員会 という文字が書かれています}]} {
+    assert __PARAGRAPH_NOT_REACHED__
+}

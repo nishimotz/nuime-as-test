@@ -241,14 +241,15 @@ function Parse-RunProgramOutput {
         }
     }
     return [pscustomobject]@{
-        RawText    = $Text
-        RunId       = $kv["run_id"]
-        Error       = $kv["error"]
-        Status      = $kv["status"]
-        Succeeded   = $kv["succeeded"]
-        Verified    = $kv["verified"]
+        RawText      = $Text
+        RunId        = $kv["run_id"]
+        Directory    = $kv["directory"]
+        Error        = $kv["error"]
+        Status       = $kv["status"]
+        Succeeded    = $kv["succeeded"]
+        Verified     = $kv["verified"]
         Expectations = $kv["expectations_ok"]
-        ErrorHint   = $kv["hint"]
+        ErrorHint    = $kv["hint"]
     }
 }
 
@@ -264,9 +265,19 @@ if ($DryRun) {
 }
 
 $headers = Initialize-McpSession -Url $McpUrl -AuthToken $Token
+
+$ctxText = Invoke-McpTool -Url $McpUrl -Headers $headers -Id 2 -Name "get_project_context" -Arguments @{}
+if ($ctxText -match '(?m)^project=([^;\r\n]+)') {
+    $desktopProject = [System.IO.Path]::GetFullPath($Matches[1].Trim()).TrimEnd('\', '/')
+    $localProject = [System.IO.Path]::GetFullPath($ProjectRoot).TrimEnd('\', '/')
+    if (-not [string]::Equals($desktopProject, $localProject, [System.StringComparison]::OrdinalIgnoreCase)) {
+        throw "Nuime Desktop MCP has a different project open: '$desktopProject' (expected '$localProject'). Open '$localProject' in Nuime Desktop before running this script."
+    }
+}
+
 $deadline = (Get-Date).AddSeconds($WaitForNvdaSeconds)
 while ($true) {
-    $nvdaConnected = (Invoke-McpTool -Url $McpUrl -Headers $headers -Id 2 -Name "is_nvda_connected" -Arguments @{}).Trim()
+    $nvdaConnected = (Invoke-McpTool -Url $McpUrl -Headers $headers -Id 3 -Name "is_nvda_connected" -Arguments @{}).Trim()
     if ($nvdaConnected -eq "true") { break }
     if ((Get-Date) -ge $deadline) {
         throw "NVDA is not connected (is_nvda_connected=$nvdaConnected). Run 'nuime nvda wait', or pass -WaitForNvdaSeconds."
@@ -293,11 +304,15 @@ foreach ($browser in $Browsers) {
         $parsed = Parse-RunProgramOutput -Text $outText
 
         $summary = $null
-        if ($parsed.RunId) {
+        $summaryPath = $null
+        if (-not [string]::IsNullOrWhiteSpace($parsed.Directory)) {
+            $summaryPath = Join-Path $parsed.Directory "summary.json"
+        }
+        elseif ($parsed.RunId) {
             $summaryPath = Join-Path $ProjectRoot "logs\$($parsed.RunId)\summary.json"
-            if (Test-Path $summaryPath) {
-                $summary = Get-Content -Path $summaryPath -Raw -Encoding UTF8 | ConvertFrom-Json
-            }
+        }
+        if ($summaryPath -and (Test-Path $summaryPath)) {
+            $summary = Get-Content -Path $summaryPath -Raw -Encoding UTF8 | ConvertFrom-Json
         }
 
         # run_program の実出力は succeeded / verified / expectations_ok=N/M。

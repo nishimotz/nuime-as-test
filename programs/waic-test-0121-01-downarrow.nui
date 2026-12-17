@@ -15,13 +15,17 @@ dismiss_dialog
 send_key control+home
 
 # 実測（Firefox / Edge 共通）: 見出し → 表示時刻 → 更新間隔の説明。
+# 各文言が出るまで待ってから判定する（発話の Timing に依存しない）。
 get_last_speech
+wait_speech -timeout 10 株式市場
 expect -last 1 株式市場
 send_key downArrow
 get_last_speech
+wait_speech -timeout 10 このページを表示した時刻
 expect -last 1 このページを表示した時刻
 send_key downArrow
 get_last_speech
+wait_speech -timeout 10 1分ごとに更新されます
 expect -last 1 1分ごとに更新されます
 
 # 40 秒後にダイアログが開く。固定 sleep ではなく、ダイアログの文言が出るまで待つ。
@@ -31,7 +35,8 @@ expect -last 1 1分ごとに更新されます
 wait_speech -timeout 90 このページは 20秒後に更新されます
 # OK ボタンの発話はダイアログ本文の後で届くので、届くまで待ってから履歴を取る。
 wait_speech -timeout 10 -any OK
-get_speech_history 20
+# 上の wait_speech がダイアログ本文の一致を確認済みなので、ここは判定のみ。
+# 窓は 20 のまま（本文・OK ボタン・カウントが別エントリのことがあるため）。
 expect -last 20 {このページは 20秒後に更新されます}
 expect -last 20 表示時間を延長しますか
 expect -last 20 -any OK

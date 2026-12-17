@@ -20,6 +20,9 @@ clear_speech_history
 send_key tab
 send_key tab
 send_key enter
-get_last_speech
+# ステータスメッセージは非同期（role="status" の live region）なので、
+# 出るまで待ってから判定する。2 行目は「件」と「結果」が別エントリのことが
+# あるため -last 2 のままにする。
+wait_speech -timeout 10 -last 2 0 件の結果が返されました
 expect -last 2 0 件の結果が返されました
 expect -last 2 結果

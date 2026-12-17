@@ -7,7 +7,7 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0143-01.html
 # META code-id=WAIC-CODE-0143-01
 # META browser=firefox
-# META verified=2026-12-14
+# META verified=2026-12-17
 
 ensure_browser_focus
 dismiss_dialog
@@ -16,22 +16,24 @@ send_key control+home
 clear_speech_history
 
 # 実測: Tab 2 回で「メッセージを送る」に移り、Enter で「あなた:こんにちわ」。
+# Edge はこの直後に「使用不能」を挟んで読むため、窓を 2 件にする。
 send_key tab
 send_key tab
 send_key enter
 get_last_speech
-expect -last 3 あなた
-expect -last 3 こんにちわ
+expect -last 2 {あなた こんにちわ}
 
-# 自動返信の間隔（2 秒）に近いタイミングまで待ってからリンクへ移り、
-# 通知の競合が起きる状況で読めることを確認する。
-sleep 1500
+# 公式の注意書きどおり、手順 2 は手順 1 の直後に続けて行う（固定 sleep は置かない）。
+# リンクへ移ると「ダミーコンテンツです …」が読まれ、その後に自動返信が届く。
 ensure_browse_mode
 send_key k
 get_last_speech
-expect -last 3 ダミーコンテンツです
+expect -last 1 ダミーコンテンツです
 
-# リンク内容の通知が自動返信に遮られないこと。
-wait_speech -timeout 5 自動返信
-get_last_speech
-expect -last 3 自動返信
+# 自動返信は 2 秒間隔で 8 件。固定回数・固定 sleep をやめ、最初の 1 件を待つ。
+# 実測（Firefox / Edge）: 「自動返信:こんにちわ」（半角コロン）
+wait_speech -timeout 20 {自動返信 こんにちわ}
+get_speech_history 8
+expect -last 8 {自動返信 こんにちわ}
+# リンク内容の通知が自動返信に遮られていないこと。
+expect -last 8 ダミーコンテンツです

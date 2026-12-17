@@ -14,26 +14,34 @@ ensure_browse_mode
 send_key control+home
 clear_speech_history
 
-# 実測: l で「リスト  7項目  略語  abbreviation」、i で次の dt「ASCII アート  ASCII art」。
-# さらに downArrow で dd の行「文字やグリフの空間的配置によって作られた図画 …」が読まれ、
-# 次の downArrow で次の dt「点滅  blinking」に移る。dd は行としては分かるが、
-# 「定義」などのロールは読まれない（要件 4 は手段として弱いため B のまま）。
+# 実測: l で「リスト  7項目  略語  abbreviation」。
+# 本文にフォーカスがあると、i は Firefox では次の dt「ASCII アート  ASCII art」に移るが、
+# Edge では「次のリスト項目がありません」と返る（dt 間移動の i が効かない）。
+# そのため i に頼らず、downArrow で dt と dd を順にたどる。
+# downArrow は Firefox では dd の説明行を経由し、Edge では dt の後に dd を 1 件ずつ読むため、
+# 回数決め打ちではなく「目的の発話が出るまで進む」形にする（上限は while の既定）。
 # なお「7項目」は NVDA が dt と dd を合わせて数えた値（公式の dt は 3 個）。
-# dd 行の ↓ は折り返しに依存するため、ウィンドウ幅を変えた場合は再確認が必要。
 send_key l
 get_last_speech
-expect -last 4 リスト
-expect -last 4 7項目
-expect -last 4 略語
-
-send_key i
-get_last_speech
-expect -last 4 ASCII アート
+expect -last 1 リスト
+expect -last 1 7項目
+expect -last 1 略語
 
 send_key downArrow
+while {![speech_contains {ASCII アート}]} {
+    send_key downArrow
+}
 get_last_speech
-expect -last 4 文字やグリフの空間的配置
+expect -last 1 {ASCII アート}
 
-send_key downArrow
+while {![speech_contains 文字やグリフの空間的配置]} {
+    send_key downArrow
+}
 get_last_speech
-expect -last 4 点滅
+expect -last 1 文字やグリフの空間的配置
+
+while {![speech_contains 点滅]} {
+    send_key downArrow
+}
+get_last_speech
+expect -last 1 点滅

@@ -7,31 +7,51 @@
 # META url=https://waic.github.io/as_test/WAIC-CODE/WAIC-CODE-0003-03.html
 # META code-id=WAIC-CODE-0003-03
 # META browser=firefox
-# META verified=2026-12-10
+# META verified=2026-12-17
 
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+ensure_focus_mode
 clear_speech_history
-# 最初の Tab は文書へ入るだけでフォーカスを動かさない。2 回目からが tabindex 順の先頭。
-send_key tab
-send_key tab
+
+# 実測（Firefox / Edge 共通）: フォーカスモードで control+l → escape すると
+# ブラウザ UI 側から始まるため、Tab で本文の先頭リンクまで進める。
+# 本文に入ると tabindex 順に「リンク 4 → リンク 3 → リンク 2 → リンク 1 → リンク 5 → リンク 7」と読まれる
+# （読み上げは「リンク 4  リンク  フォーカス  リンク済  ページ内」）。
+# 以前の `expect -last 80 リンク 4` は波括弧なしの複数語で AllOf(["リンク","4"]) になり、
+# 発話窓に「リンク」と数字 4 が別々に含まれれば通っていた（誤検出）。
+send_key control+l
+send_key escape
+send_key NVDA+tab
+while {![speech_contains {リンク 4  リンク}]} {
+    send_key tab
+    send_key NVDA+tab
+}
 get_last_speech
+expect -last 1 {リンク 4  リンク}
+
 send_key tab
+send_key NVDA+tab
 get_last_speech
+expect -last 1 {リンク 3  リンク}
+
 send_key tab
+send_key NVDA+tab
 get_last_speech
+expect -last 1 {リンク 2  リンク}
+
 send_key tab
+send_key NVDA+tab
 get_last_speech
+expect -last 1 {リンク 1  リンク}
+
 send_key tab
+send_key NVDA+tab
 get_last_speech
+expect -last 1 {リンク 5  リンク}
+
 send_key tab
+send_key NVDA+tab
 get_last_speech
-get_speech_history 80
-expect -last 80 リンク 4
-expect -last 80 リンク 3
-expect -last 80 リンク 2
-expect -last 80 リンク 1
-expect -last 80 リンク 5
-expect -last 80 リンク 7
+expect -last 1 {リンク 7  リンク}

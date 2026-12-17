@@ -18,7 +18,7 @@ send_key d
 get_last_speech
 expect -all メイン ランドマーク
 
-# 公式の期待 2: main ランドマークの通知が二重に繰り返されない（#1048 の回数指定）
+# 公式の期待 2: main ランドマークの通知が二重に繰り返されない（-count-at-most で回数を指定）
 get_speech_history 40
 assert -last 40 -count-at-most 1 {メイン ランドマーク}
 

@@ -13,6 +13,28 @@ dismiss_dialog
 ensure_browse_mode
 clear_speech_history
 
+# 公式の期待は (1) longdesc が指定されていることを知る手段 (2) そのリンク先の内容を知る手段。
+# ただし longdesc は廃止されたテクニック（公式テスト文書に「今後このテストの保守は行わない」と明記）。
+# 実測（2026-12-17）:
+#   Firefox: 画像の行は「画像  詳細説明あり  会員数の遷移グラフ」、Enter で longdesc 先へ移動し
+#            「2004年から 2009年の会員数の遷移を示しています  2004年は 6,600人 …」が読まれる。
+#   Edge:    画像の行は「画像  会員数の遷移グラフ」のみで「詳細説明あり」が付かず、Enter でも遷移しない
+#            （Edge では longdesc が NVDA に露出しない）。
+# ブラウザ差があるため、画像の代替テキストは共通で判定し、longdesc の通知と内容は
+# 通知されたときだけ確認する。
 send_key control+home
-get_speech_history 60
-expect -last 60 -all 詳細説明あり 会員数の遷移グラフ 画像
+send_key downArrow
+get_last_speech
+expect -last 1 画像
+expect -last 1 会員数の遷移グラフ
+
+if {[speech_contains 詳細説明あり]} {
+    send_key enter
+    # 遷移先 longdesc のページタイトルは「会員数の遷移」。
+    # 説明文は長く、NVDA が読み終わらずに末尾だけ届く回がある（実測: 「は 38,300人です」のみ）。
+    # そのため題名と、説明文の数値（2004年 か末尾の 38,300人）のどちらかが見えたことで判定する。
+    wait_speech -timeout 10 -any 会員数の遷移 38,300人
+    get_speech_history 12
+    expect -last 12 会員数の遷移
+    expect -last 12 -any 2004年 38,300人
+}

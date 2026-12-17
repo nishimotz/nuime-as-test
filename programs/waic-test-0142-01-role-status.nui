@@ -21,8 +21,8 @@ send_key tab
 send_key tab
 send_key enter
 # ステータスメッセージは非同期（role="status" の live region）なので、
-# 出るまで待ってから判定する。2 行目は「件」と「結果」が別エントリのことが
-# あるため -last 2 のままにする。
+# 出るまで待ってから判定する（-last 2 は「0 件の結果が…」と「結果」が別エントリの
+# ことがあるために残す）。
 wait_speech -timeout 10 -last 2 0 件の結果が返されました
 expect -last 2 0 件の結果が返されました
 expect -last 2 結果

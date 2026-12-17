@@ -62,7 +62,7 @@
 - `0017-01`: `m` の直後に発話が来ない回があり、`wait_speech -on-timeout continue` による再試行で吸収した。
 - 既知の落とし穴: Nuime が起動したものではない Firefox（`is_browser=False`）が残っていると、`ensure_browser_focus` が `url_mismatch` になり発話が 0 件になる。
 
-## 4. ブラウザ差異（Firefox / Edge の読み上げ差、2026-12-17 実測）
+## 4. ブラウザ差異（Firefox / Edge / Chrome の読み上げ差、2026-12-17 実測）
 
 同じ NVDA・同じ NUI でも Edge と Firefox で発話が違う箇所。テスト側は回数決め打ち・`-last N` の窓依存をやめ、`wait_speech` / `while {![speech_contains …]}` / 波括弧パターンで吸収する。
 
@@ -76,6 +76,9 @@
 | `0013-01` | `画像  詳細説明あり  会員数の遷移グラフ`、Enter で longdesc 先へ移動し `2004年から 2009年の会員数の遷移を示しています …` | `画像  会員数の遷移グラフ` のみ（`詳細説明あり` なし）、Enter でも遷移しない | 画像の alt は共通で判定し、longdesc の通知・内容は `if {[speech_contains 詳細説明あり]}` の中でのみ確認。Edge では通知も遷移もされない |
 
 - 補足: `ensure_browser_focus` が `navigated_url=false; reason=url_mismatch` や `document_focus=unknown` を返した回は、続く `ensure_browse_mode` が `uncertain` になり、chrome 側でキーを受けてしまうことがある。テスト側の `while` や `wait_speech` では吸収できないので、再実行で切り分ける。
+- Chrome（158.0.8127.108）の実測（2026-12-17、全 99 件ラウンド 99/99 PASS）:
+  - 固定した 6 テストは Chrome でも Edge と同じ読み上げだった（`0050-01` は `アラート` なし、`0013-01` は `詳細説明あり` なし、`0143-01` は `あなた:こんにちわ` の直後に `使用不能`、`0121-01` は `waic github io の内容  ダイアログ …`）。
+  - Chrome の chrome 発話は Firefox / Edge と違い「`アドレス検索バー  エディット  Tab キーを押してから Enter キーを押すと、AI モード に質問できます …  Ctrl L`」「`WAIC-CODE-0121-01 - Google Chrome - <profile>  領域`」「`ツールバー`」。今回の 99 件では問題にならなかったが、Tab 巡回が chrome 側に抜けるテストでは当たり方が変わりうる。
 - 補足: Edge のアドレスバーコピー直後の `get_clipboard` が間欠的に `clipboard read failed` になる。
 
 ## 5. このメモの扱い

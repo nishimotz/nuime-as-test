@@ -26,9 +26,9 @@ send_key tab
 send_key enter
 # 3 つのメッセージは連続して読まれるため、各文言が出るまで待ってから判定する
 # （-last 1 窓は 1 行しか見ないので、行がまたがると取りこぼす）。
-wait_speech -timeout 10 -last 3 ファーストネームを入力してください
-expect -last 3 ファーストネームを入力してください
-wait_speech -timeout 10 -last 3 ラストネームを入力してください
-expect -last 3 ラストネームを入力してください
-wait_speech -timeout 10 -last 3 メールアドレスを入力してください
-expect -last 3 メールアドレスを入力してください
+wait_speech -timeout 10 -last 3 {ファーストネームを入力してください}
+expect -last 3 {ファーストネームを入力してください}
+wait_speech -timeout 10 -last 3 {ラストネームを入力してください}
+expect -last 3 {ラストネームを入力してください}
+wait_speech -timeout 10 -last 3 {メールアドレスを入力してください}
+expect -last 3 {メールアドレスを入力してください}

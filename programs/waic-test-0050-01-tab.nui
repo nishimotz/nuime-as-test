@@ -24,11 +24,9 @@ send_key tab
 send_key tab
 send_key tab
 send_key enter
-# 3 つのメッセージは連続して読まれるため、各文言が出るまで待ってから判定する
-# （-last 1 窓は 1 行しか見ないので、行がまたがると取りこぼす）。
-wait_speech -timeout 10 -last 3 {ファーストネームを入力してください}
-expect -last 3 {ファーストネームを入力してください}
-wait_speech -timeout 10 -last 3 {ラストネームを入力してください}
-expect -last 3 {ラストネームを入力してください}
-wait_speech -timeout 10 -last 3 {メールアドレスを入力してください}
-expect -last 3 {メールアドレスを入力してください}
+# 3 つのメッセージは連続して読まれるため、各文言が出るまで待ってから判定する。
+# expect -timeout は既定で直近 120 件を参照し、時間切れ時も NG を記録して次行へ進むため、
+# 行またぎの取りこぼしを防ぎつつ 3 項目それぞれの判定結果を残せる（Nuime 26.121.818.134 以降）。
+expect -timeout 10 {ファーストネームを入力してください}
+expect -timeout 10 {ラストネームを入力してください}
+expect -timeout 10 {メールアドレスを入力してください}

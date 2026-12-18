@@ -21,10 +21,8 @@ send_key tab
 send_key tab
 send_key enter
 # ステータスメッセージは非同期（role="status" の live region）なので、
-# 出るまで待ってから判定する（-last 2 は「0 件の結果が…」と「結果」が別エントリの
-# ことがあるために残す）。
+# expect -timeout で出るまで待ってから判定する（Nuime 26.121.818.134 以降）。
 # パターンは波括弧で 1 語にする: 複数語は暗黙 AND（各語が部分一致）になり、
-# "0" が "101" に部分一致して false positive になる（nuime-net#1092 参照）。
-wait_speech -timeout 10 -last 2 {0 件の結果が返されました}
-expect -last 2 {0 件の結果が返されました}
-expect -last 2 {結果}
+# "0" が "101" に部分一致して false positive になるため。
+expect -timeout 10 {0 件の結果が返されました}
+expect -timeout 10 {結果}

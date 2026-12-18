@@ -24,7 +24,9 @@ send_key tab
 send_key tab
 send_key tab
 send_key enter
-get_last_speech
-expect -last 1 ファーストネームを入力してください
-expect -last 1 ラストネームを入力してください
-expect -last 1 メールアドレスを入力してください
+# 3 つのメッセージは連続して読まれるため、各文言が出るまで待ってから判定する。
+# expect -timeout は既定で直近 120 件を参照し、時間切れ時も NG を記録して次行へ進むため、
+# 行またぎの取りこぼしを防ぎつつ 3 項目それぞれの判定結果を残せる（Nuime 26.121.818.134 以降）。
+expect -timeout 10 {ファーストネームを入力してください}
+expect -timeout 10 {ラストネームを入力してください}
+expect -timeout 10 {メールアドレスを入力してください}

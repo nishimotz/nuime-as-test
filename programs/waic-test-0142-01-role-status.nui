@@ -20,6 +20,9 @@ clear_speech_history
 send_key tab
 send_key tab
 send_key enter
-get_last_speech
-expect -last 2 0 件の結果が返されました
-expect -last 2 結果
+# ステータスメッセージは非同期（role="status" の live region）なので、
+# expect -timeout で出るまで待ってから判定する（Nuime 26.121.818.134 以降）。
+# パターンは波括弧で 1 語にする: 複数語は暗黙 AND（各語が部分一致）になり、
+# "0" が "101" に部分一致して false positive になるため。
+expect -timeout 10 {0 件の結果が返されました}
+expect -timeout 10 {結果}

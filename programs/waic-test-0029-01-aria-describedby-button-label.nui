@@ -12,10 +12,10 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 get_last_speech
 
-send_key b
+key b
 get_last_speech
 
 get_speech_history 30
@@ -23,4 +23,4 @@ get_speech_history 30
 # 実発話: 「閉じる  ボタン  このウィンドウを閉じると、入力された情報は破棄され、メインページに戻ります」
 expect -last 1 メインページに戻ります
 expect -last 1 閉じる
-send_key escape
+key escape

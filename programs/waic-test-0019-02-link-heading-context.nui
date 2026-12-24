@@ -12,25 +12,25 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測: Tab で「続きを読む...  既読  リンク」、NVDA+tab で
 # 「続きを読む...  リンク  フォーカス  既読  リンク済」
-send_key tab
+key tab
 get_last_speech
-send_key NVDA+tab
+key NVDA+tab
 get_last_speech
 expect -last 1 続きを読む
 
 # 実測: NVDA+upArrow で直前の段落が読まれる
 # 「2016年 3月、JIS X 8341-3が改正されました  既読  リンク   続きを読む...」
-send_key NVDA+upArrow
+key NVDA+upArrow
 get_last_speech
 expect -last 1 JIS X 8341-3
 expect -last 1 改正されました
 # フォーカスがリンクに残っていること
-send_key NVDA+tab
+key NVDA+tab
 get_last_speech
 expect -last 1 続きを読む
 expect -last 1 リンク

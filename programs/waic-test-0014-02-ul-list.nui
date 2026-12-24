@@ -12,24 +12,24 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測: l（リスト）で「リスト  3項目    牛乳」、i（リスト項目）で 卵・バター、
 # さらに進むと「次のリスト項目がありません」。項目移動が要件 3 の手段になる
 # （公式の注意点 3）。
-send_key l
+key l
 get_last_speech
 expect -last 4 リスト
 expect -last 4 3項目
 expect -last 4 牛乳
 
-send_key i
+key i
 get_last_speech
 expect -last 4 卵
-send_key i
+key i
 get_last_speech
 expect -last 4 バター
-send_key i
+key i
 get_last_speech
 expect -last 4 次のリスト項目がありません

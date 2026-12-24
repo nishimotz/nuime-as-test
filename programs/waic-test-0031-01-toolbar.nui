@@ -22,11 +22,11 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 要件 1: 矢印で toolbar に入ると toolbar と読まれる
-send_key downArrow
+key downArrow
 get_last_speech
 expect -last 4 ツールバー
 expect -last 4 Home
@@ -35,16 +35,16 @@ expect -last 4 Help
 
 # 要件 3: 通過すると toolbar を終えたことが読まれる
 while {![speech_contains ツールバーの外]} {
-    send_key downArrow
+    key downArrow
 }
 get_last_speech
 assert -last 2 ツールバーの外
 
 # 要件 2（未達の確認）: Tab でボタンに入っても toolbar は読まれない
-send_key control+home
+key control+home
 clear_speech_history
-send_key tab
-send_key tab
+key tab
+key tab
 get_last_speech
 assert -last 2 ボタン
 assert -last 2 -count 0 ツールバー

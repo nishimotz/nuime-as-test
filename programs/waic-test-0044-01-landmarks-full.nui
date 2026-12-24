@@ -12,7 +12,7 @@ ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 clear_speech_history
-send_key control+home
+key control+home
 
 # 実測: 先頭は「バナー ランドマーク 見出し レベル 1 世界への扉 旅行プランをご紹介」
 get_last_speech
@@ -21,28 +21,28 @@ expect -last 1 世界への扉
 expect -last 1 レベル 1
 
 # 実測: 以降 d で 検索 → ナビゲーション → メイン → 補足情報 → コンテンツ情報
-send_key d
+key d
 get_last_speech
 expect -last 1 -all 検索 ランドマーク
 expect -last 1 サイト検索
 
-send_key d
+key d
 get_last_speech
 expect -last 1 ナビゲーション
 expect -last 1 ホーム
 
-send_key d
+key d
 get_last_speech
 expect -last 1 メイン
 expect -last 1 オタワ
 # 公式は「オタワ 見出し レベル 1」を期待するが、テストコードは h2 のため NVDA はレベル 2 と読む。
 
-send_key d
+key d
 get_last_speech
 expect -last 1 補足情報
 expect -last 1 ここに広告
 
-send_key d
+key d
 get_last_speech
 expect -last 1 コンテンツ情報
 expect -last 1 フリーダムカンパニー

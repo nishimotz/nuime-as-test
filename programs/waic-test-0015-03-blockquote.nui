@@ -12,23 +12,23 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測: 引用の行は「引用  吾輩は猫である 名前はまだ無い」、
 # 抜けると「引用の外  夏目漱石はこのほかにも …」と読まれる。
-send_key downArrow
+key downArrow
 get_last_speech
 expect -last 2 引用
 expect -last 2 吾輩は猫である
 
-send_key downArrow
+key downArrow
 get_last_speech
 expect -last 1 どこで生れたか
 
 # 折り返しに依存しないよう、引用の外に出るまで進む（上限は MaxWhileIterations）。
 while {![speech_contains 引用の外]} {
-    send_key downArrow
+    key downArrow
 }
 get_last_speech
 expect -last 1 引用の外

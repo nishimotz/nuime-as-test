@@ -12,21 +12,21 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測: Tab 2 回で「メッセージを送る」に移り、Enter で「あなた:こんにちわ」。
 # Edge はこの直後に「使用不能」を挟んで読むため、窓を 2 件にする。
-send_key tab
-send_key tab
-send_key enter
+key tab
+key tab
+key enter
 get_last_speech
 expect -last 2 {あなた こんにちわ}
 
 # 公式の注意書きどおり、手順 2 は手順 1 の直後に続けて行う（固定 sleep は置かない）。
 # リンクへ移ると「ダミーコンテンツです …」が読まれ、その後に自動返信が届く。
 ensure_browse_mode
-send_key k
+key k
 get_last_speech
 expect -last 1 ダミーコンテンツです
 

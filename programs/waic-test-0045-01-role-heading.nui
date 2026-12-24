@@ -12,17 +12,17 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測: 矢印で「見出し  レベル 2  国際ニュース」、続けて「見出し  レベル 2  国内ニュース」
-send_key downArrow
+key downArrow
 get_last_speech
 expect -last 1 見出し
 expect -last 1 国際ニュース
 
-send_key downArrow
-send_key downArrow
+key downArrow
+key downArrow
 get_last_speech
 expect -last 1 見出し
 expect -last 1 国内ニュース

@@ -14,6 +14,6 @@ dismiss_dialog
 ensure_browse_mode
 clear_speech_history
 # 実測: NVDA+t で「ウェブアクセシビリティ基盤委員会 — Mozilla Firefox」
-send_key NVDA+t
+key NVDA+t
 get_last_speech
 expect -last 1 ウェブアクセシビリティ基盤委員会

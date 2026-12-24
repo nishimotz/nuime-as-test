@@ -17,24 +17,24 @@ sleep 1
 get_last_speech -skip-mode-announcements
 clear_speech_history
 
-send_key control+home
-send_key tab
+key control+home
+key tab
 get_last_speech -skip-mode-announcements
 expect -all トップページ コンボボックス
 
-send_key downArrow
+key downArrow
 get_last_speech -skip-mode-announcements
 if {[speech_contains 読み込み中]} {
     assert __SELECT_CHANGED_PAGE__
 }
 
-send_key tab
+key tab
 get_last_speech -skip-mode-announcements
 expect -all 選択したページへ移動する ボタン
-send_key enter
+key enter
 sleep 3
-send_key control+l
-send_key control+c
+key control+l
+key control+c
 set submitted_url [get_clipboard]
 
 if {[string match *WAIC-CODE-0007-02-ref2.html* $submitted_url] || [string match *redirect.cgi* $submitted_url]} {

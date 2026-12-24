@@ -12,7 +12,7 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測: d で「ナビゲーション  ランドマーク  ホーム  リンク」と開始が分かる。
@@ -20,17 +20,17 @@ clear_speech_history
 # 上矢印で戻ると「ナビゲーション  ランドマーク  リンク  お問い合わせ」と
 # 再度ランドマーク名が読まれる。`,` が境界を越え、復帰時にランドマーク名が
 # 再通知されることで、開始・終了の両方が確認できる。
-send_key d
+key d
 get_last_speech
 expect -last 2 ナビゲーション
 expect -last 2 ランドマーク
 expect -last 2 ホーム
 
-send_key ,
+key ,
 get_last_speech
 expect -last 2 ニュース一覧
 
-send_key upArrow
+key upArrow
 get_last_speech
 expect -last 2 ナビゲーション
 expect -last 2 ランドマーク

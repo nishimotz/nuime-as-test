@@ -12,14 +12,14 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測: Tab で検索ボタンへ移り、Enter で検索すると
 # role="status" に「0 件の結果が返されました」が出る。
-send_key tab
-send_key tab
-send_key enter
+key tab
+key tab
+key enter
 # ステータスメッセージは非同期（role="status" の live region）なので、
 # expect -timeout で出るまで待ってから判定する（Nuime 26.121.818.134 以降）。
 # パターンは波括弧で 1 語にする: 複数語は暗黙 AND（各語が部分一致）になり、

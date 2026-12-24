@@ -12,17 +12,17 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測: d で「一つ目のナビゲーション  ナビゲーション  ランドマーク  リスト  1項目 …」、
 # もう一度 d で「二つ目のナビゲーション  ナビゲーション  ランドマーク …」。
-send_key d
+key d
 get_last_speech
 expect -last 1 一つ目のナビゲーション
 expect -last 1 ランドマーク
 
-send_key d
+key d
 get_last_speech
 expect -last 1 二つ目のナビゲーション
 expect -last 1 ランドマーク

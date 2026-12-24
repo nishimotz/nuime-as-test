@@ -6,7 +6,7 @@
 
 **[Nuime（ぬいめ）](https://nuime.net/)** は、スクリーンリーダー **NVDA**（NVDA Remote）の発話とキーボード操作を入力として、Windows 上の操作をテキストシナリオで記述・再実行するランタイム（RPA / Attended RDA）です。アクセシビリティ検証はその用途のひとつにすぎず、本リポジトリはその用途に絞ったサンプルです。
 
-- **NUI スクリプト（`.nui`）**: ブラウザフォーカス・モード切替・キー送信（`send_key`）・発話待ち（`wait_speech`）・発話検証（`expect`）などを平易なテキストで記述でき、単体テストからマルチブラウザ巡回（`foreach` + `run_program`）まで同じ手順で再実行できます。
+- **NUI スクリプト（`.nui`）**: ブラウザフォーカス・モード切替・キー入力（`key`）・テキスト入力（`type`）・発話待ち（`wait_speech`）・発話検証（`expect`）などを平易なテキストで記述でき、単体テストからマルチブラウザ巡回（`foreach` + `run_program`）まで同じ手順で再実行できます。
 - **Nuime Desktop & CLI**: GUI（Nuime Desktop）およびコマンドライン（`nuime run`）から実行でき、発話履歴・ステップログ・Markdown レポート（`logs/`）を自動保存します。
 - **MCP 連携（`nuime-desktop-mcp`）**: 外部の AI エージェントやスクリプトからプロジェクトの NUI プログラムや NVDA 操作を呼び出せます。
 
@@ -84,7 +84,7 @@ pwsh -File .\tools\stability-check.ps1 -Suite core -Repeat 5 -WaitForNvdaSeconds
 ## 前提条件
 
 - Windows 10 / 11
-- [Nuime Desktop](https://nuime.net/)（`nuime` CLI 含む）
+- [Nuime Desktop](https://nuime.net/)（`nuime` CLI 含む。`key` / `type` コマンド対応版として 2026-12-24 時点のアルファ版 26.122.412.148 以降）
 - NVDA（スクリーンリーダー）および対象ブラウザ（Firefox / Google Chrome / Microsoft Edge）
 
 ## 使い方

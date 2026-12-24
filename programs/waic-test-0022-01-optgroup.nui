@@ -16,23 +16,23 @@ sleep 1
 get_last_speech -skip-mode-announcements
 clear_speech_history
 
-send_key control+home
-send_key tab
+key control+home
+key tab
 get_last_speech -skip-mode-announcements
 expect -all 好きな食べ物は何ですか コンボボックス
 
-send_key alt+downArrow
+key alt+downArrow
 sleep 1
 get_last_speech -skip-mode-announcements
-send_key downArrow
+key downArrow
 sleep 1
 get_last_speech -skip-mode-announcements
 get_speech_history 40
 expect -last 40 フルーツ
 
-send_key downArrow
-send_key downArrow
-send_key downArrow
+key downArrow
+key downArrow
+key downArrow
 get_last_speech -skip-mode-announcements
 get_speech_history 60
 expect -last 60 野菜

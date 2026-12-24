@@ -14,13 +14,13 @@ dismiss_dialog
 ensure_browse_mode
 clear_speech_history
 
-send_key control+home
+key control+home
 # m が空振りすることがある（実測 1/5）。wait_speech は -on-timeout continue で
 # 時間切れを失敗にせず待機だけ終えるので、発話が出たかを確認して押し直せる。
-send_key m
+key m
 wait_speech -timeout 5 -last 5 -on-timeout continue フレーム
 if {![speech_contains -last 5 フレーム]} {
-    send_key m
+    key m
     wait_speech -timeout 5 -last 5 -on-timeout continue フレーム
 }
 get_speech_history 80

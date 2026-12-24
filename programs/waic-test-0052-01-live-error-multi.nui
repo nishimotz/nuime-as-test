@@ -12,24 +12,24 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測: 未入力のまま送信すると、aria-live の見出しに
 # 「必須の入力欄すべてに入力してから再送信してください  残り 3項目  見出し  レベル 2」。
-send_key tab
-send_key tab
-send_key tab
-send_key tab
+key tab
+key tab
+key tab
+key tab
 get_last_speech
 assert -last 2 送信
-send_key enter
+key enter
 get_last_speech
 expect -last 3 必須の入力欄すべてに入力してから再送信してください
 
 # 次に入力欄へ戻ると「氏名  必須  エディット  フォーカス  正しくない入力内容 …」。
-send_key control+home
-send_key tab
+key control+home
+key tab
 get_last_speech
 expect -last 3 氏名
 expect -last 3 必須

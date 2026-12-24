@@ -12,18 +12,18 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測: k（リンク）で「ホーム  リンク」、次が「会社概要  リンク」。
 # どちらも画像に関する情報は付かない。
-send_key k
+key k
 get_speech_history 10
 expect -last 10 ホーム
 expect -last 1 リンク
 assert -last 10 -count 0 画像
 
-send_key k
+key k
 get_speech_history 10
 expect -last 10 会社概要
 expect -last 1 リンク

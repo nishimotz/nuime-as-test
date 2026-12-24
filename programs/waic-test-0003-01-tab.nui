@@ -13,45 +13,45 @@
 
 ensure_browser_focus
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
-send_key f
+key f
 ensure_focus_mode
 get_last_speech
 expect 1番目の受取人の名字
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect 1番目の受取人の名前
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect 1番目の受取人の住所
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect スイカ
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect オリジナルスタンプ
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect メロディカード
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect 1番目の受取人へのメッセージ
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect 1番目の受取人へのカードプレビュー
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect 2番目の受取人の名字
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect 2番目の受取人の名前

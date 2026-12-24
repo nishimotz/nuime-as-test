@@ -13,14 +13,14 @@ ensure_browser_focus
 ensure_browse_mode
 dismiss_dialog
 clear_speech_history
-send_key control+home
+key control+home
 
 # 実測（Firefox / Edge 共通）: 見出し → 表示時刻 → 更新間隔の説明。
 # 各文言が出るまで expect -timeout で待ってから判定する（Nuime 26.121.818.134 以降）。
 expect -timeout 10 {株式市場}
-send_key downArrow
+key downArrow
 expect -timeout 10 {このページを表示した時刻}
-send_key downArrow
+key downArrow
 expect -timeout 10 {1分ごとに更新されます}
 
 # 40 秒後にダイアログが開く。固定 sleep ではなく、ダイアログの文言が出るまで待つ。
@@ -36,4 +36,4 @@ expect -timeout 10 {OK}
 # ダイアログはモーダルで、開いたままだと後続のテストで control+l（アドレスバー）が
 # 効かず ensure_browser_focus が url_mismatch になる。escape で閉じておく
 # （enter で OK すると 40 秒後に再びダイアログが開く）。
-send_key escape
+key escape

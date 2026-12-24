@@ -22,14 +22,14 @@ clear_speech_history
 #            （Edge では longdesc が NVDA に露出しない）。
 # ブラウザ差があるため、画像の代替テキストは共通で判定し、longdesc の通知と内容は
 # 通知されたときだけ確認する。
-send_key control+home
-send_key downArrow
+key control+home
+key downArrow
 get_last_speech
 expect -last 1 画像
 expect -last 1 会員数の遷移グラフ
 
 if {[speech_contains 詳細説明あり]} {
-    send_key enter
+    key enter
     # 遷移先 longdesc のページタイトルは「会員数の遷移」。
     # 説明文は長く、NVDA が読み終わらずに末尾だけ届く回がある（実測: 「は 38,300人です」のみ）。
     # そのため題名と、説明文の数値（2004年 か末尾の 38,300人）のどちらかが見えたことで判定する。

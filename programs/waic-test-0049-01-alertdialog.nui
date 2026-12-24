@@ -11,13 +11,13 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測: b でボタンへ移り、Enter でダイアログが出る
 # 「エラー  ダイアログ  従業員の生年月日が入社日以降になっています 生年月日と入社日を確認してください」
-send_key b
-send_key enter
+key b
+key enter
 get_speech_history 30
 expect -last 30 従業員の生年月日
 expect -last 30 入社日を確認してください

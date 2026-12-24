@@ -13,8 +13,8 @@ ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 clear_speech_history
-send_key control+home
-send_key d
+key control+home
+key d
 get_last_speech
 expect -all メイン ランドマーク
 

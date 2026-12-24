@@ -12,14 +12,14 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 # 実測: downArrow では「既読  リンク  Home」だが、NVDA+tab のフォーカス報告では
 # 「Home  リンク  フォーカス  既読  リンク済  ウェブアクセシビリティ基盤委員会公式サイト」
-send_key downArrow
+key downArrow
 get_last_speech
 expect -last 1 Home
-send_key NVDA+tab
+key NVDA+tab
 get_last_speech
 expect -last 1 Home
 expect -last 1 フォーカス

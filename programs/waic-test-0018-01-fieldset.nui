@@ -14,19 +14,19 @@ dismiss_dialog
 ensure_browse_mode
 clear_speech_history
 
-send_key control+home
-send_key tab
-send_key NVDA+tab
+key control+home
+key tab
+key NVDA+tab
 get_last_speech
 expect -all ウィリアム シェイクスピア ラジオボタン
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -all 芥川龍之介 ラジオボタン
 
 # 3 番目のラジオ（川端康成）は fieldset の外。直前の group と誤解されないことを確認する。
-send_key tab
+key tab
 get_last_speech -skip-mode-announcements
 expect 川端康成
 if {[speech_contains 作者は]} {

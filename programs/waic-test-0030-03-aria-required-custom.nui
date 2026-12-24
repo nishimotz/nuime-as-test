@@ -13,96 +13,96 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測（必須ありの 5 種）: テキストボックス・コンボボックス・チェックボックス 2 つ・複数行テキストは
 # 「必須」が読まれる。radiogroup の aria-required はラジオ項目には通知されない。
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 ログインネーム
 expect -last 1 必須
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 コンボボックス
 expect -last 1 必須
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 利用している
 expect -last 1 ラジオボタン
 # radiogroup の aria-required はラジオ項目に通知されない（既知のギャップ）。読まれないことを固定する。
 assert -last 1 -count 0 必須
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 利用していない
 expect -last 1 ラジオボタン
 assert -last 1 -count 0 必須
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 PC-Talker
 expect -last 1 必須
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 NVDA
 expect -last 1 必須
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 その他コメント
 expect -last 1 複数行
 expect -last 1 必須
 
 # 必須なしの 5 種では「必須」が読まれないこと。
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 ログインネーム
 assert -last 1 -count 0 必須
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 コンボボックス
 assert -last 1 -count 0 必須
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 利用している
 assert -last 1 -count 0 必須
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 利用していない
 assert -last 1 -count 0 必須
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 PC-Talker
 assert -last 1 -count 0 必須
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 NVDA
 assert -last 1 -count 0 必須
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 その他コメント
 expect -last 1 複数行

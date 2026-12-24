@@ -12,17 +12,17 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 get_last_speech
-send_key downArrow
+key downArrow
 get_last_speech
-send_key downArrow
+key downArrow
 get_last_speech
-send_key downArrow
+key downArrow
 get_last_speech
-send_key downArrow
+key downArrow
 get_last_speech
-send_key downArrow
+key downArrow
 get_speech_history 120
 expect -last 120 ウェブアクセシビリティ基盤委員会公開サイト
 

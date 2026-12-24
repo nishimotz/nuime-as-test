@@ -18,24 +18,24 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測: f で先頭のフォーム部品へ移り、Tab で
 #   エディット → 送信 ボタン → 携帯サイト リンク → サイトマップ リンク
-send_key f
+key f
 get_last_speech
 expect -last 1 エディット
 
-send_key tab
+key tab
 get_last_speech
 expect -last 1 送信
 expect -last 1 ボタン
 
-send_key tab
+key tab
 get_last_speech
 expect -last 1 携帯サイト
 
-send_key tab
+key tab
 get_last_speech
 expect -last 1 サイトマップ

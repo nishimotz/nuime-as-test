@@ -12,11 +12,11 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測: k（リンク）で「JIS X 8341-3 改正の続きを読む  リンク」。
-send_key k
+key k
 get_last_speech
 expect -last 2 8341-3
 expect -last 2 続き

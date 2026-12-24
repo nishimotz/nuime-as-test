@@ -14,8 +14,8 @@ dismiss_dialog
 ensure_browse_mode
 clear_speech_history
 
-send_key control+home
-send_key g
+key control+home
+key g
 get_speech_history 80
 expect -last 80 タブレットを手にプレゼンする伊敷の写真
 expect -last 80 画像

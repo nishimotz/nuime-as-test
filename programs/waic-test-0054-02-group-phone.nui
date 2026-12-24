@@ -12,14 +12,14 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
-send_key f
+key f
 ensure_focus_mode
 get_last_speech
-send_key tab
+key tab
 get_last_speech
-send_key tab
+key tab
 get_last_speech
 get_speech_history 60
 # 実測: 3 つの入力欄は「市外局番」「市内局番」「加入者番号」と読まれる（公式の期待どおり）。

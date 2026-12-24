@@ -13,9 +13,9 @@ ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 clear_speech_history
-send_key control+home
+key control+home
 # 実測: 「名前  エディット  オートコンプリート  名前は任意です」
-send_key f
+key f
 get_last_speech
 expect -last 1 名前
 expect -last 1 エディット

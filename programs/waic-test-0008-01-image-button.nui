@@ -12,7 +12,7 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 # 実測: ページ先頭の行が「ボタン  送信」（画像ボタンの alt が読まれる）
 get_last_speech
 expect -last 1 ボタン

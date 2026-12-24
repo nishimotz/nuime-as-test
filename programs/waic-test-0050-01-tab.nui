@@ -12,20 +12,20 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測: 送信ボタンまで Tab し、Enter で 3 つのエラーメッセージが読まれる。
 # Firefox は先頭に「アラート」を付けて読むが、Edge は付けない（Firefox 実測:
 # 「アラート  ファーストネームを入力してください  ラストネームを入力してください  メールアドレスを入力してください」）。
 # 公式の期待はメッセージ 3 つであり、ロール名の読み上げは求められていないため、3 つだけを判定する。
-send_key tab
-send_key tab
-send_key tab
-send_key tab
-send_key enter
+key tab
+key tab
+key tab
+key tab
+key enter
 # 3 つのメッセージは連続して読まれるため、各文言が出るまで待ってから判定する。
-# expect -timeout は既定で直近 120 件を参照し、時間切れ時も NG を記録して次行へ進むため、
+# -timeout は既定で直近 120 件を参照し、時間切れ時も NG を記録して次行へ進むため、
 # 行またぎの取りこぼしを防ぎつつ 3 項目それぞれの判定結果を残せる（Nuime 26.121.818.134 以降）。
 expect -timeout 10 {ファーストネームを入力してください}
 expect -timeout 10 {ラストネームを入力してください}

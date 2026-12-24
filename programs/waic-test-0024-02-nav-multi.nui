@@ -12,17 +12,17 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測: d で 1 つ目の nav「ナビゲーション … 組織」、もう一度 d で 2 つ目の nav
 # 「ナビゲーション … ホーム」。d は nav を目標にしたジャンプ（注意点の除外に当たらない）。
-send_key d
+key d
 get_last_speech
 expect -last 1 ナビゲーション
 expect -last 1 組織
 
-send_key d
+key d
 get_last_speech
 expect -last 1 ナビゲーション
 expect -last 1 ホーム

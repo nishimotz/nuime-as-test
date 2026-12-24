@@ -21,37 +21,37 @@ clear_speech_history
 # （読み上げは「リンク 4  リンク  フォーカス  リンク済  ページ内」）。
 # 以前の `expect -last 80 リンク 4` は波括弧なしの複数語で AllOf(["リンク","4"]) になり、
 # 発話窓に「リンク」と数字 4 が別々に含まれれば通っていた（誤検出）。
-send_key control+l
-send_key escape
-send_key NVDA+tab
+key control+l
+key escape
+key NVDA+tab
 while {![speech_contains {リンク 4  リンク}]} {
-    send_key tab
-    send_key NVDA+tab
+    key tab
+    key NVDA+tab
 }
 get_last_speech
 expect -last 1 {リンク 4  リンク}
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 {リンク 3  リンク}
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 {リンク 2  リンク}
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 {リンク 1  リンク}
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 {リンク 5  リンク}
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 {リンク 7  リンク}

@@ -12,28 +12,28 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測: ↓ で「音量」、↓ で「スライダー  30」。フォーカスモードで →
 # を押すと値が 31、32 と変わり、NVDA+tab は「音量  スライダー  32  フォーカス」。
-send_key downArrow
+key downArrow
 get_last_speech
 expect -last 2 音量
 
-send_key downArrow
+key downArrow
 get_last_speech
 expect -last 2 スライダー
 expect -last 2 30
 
 ensure_focus_mode
 clear_speech_history
-send_key rightArrow
+key rightArrow
 get_last_speech
 assert -last 2 31
 
-send_key rightArrow
-send_key NVDA+tab
+key rightArrow
+key NVDA+tab
 get_last_speech
 expect -last 2 音量
 expect -last 2 スライダー

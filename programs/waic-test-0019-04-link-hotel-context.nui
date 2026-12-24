@@ -11,7 +11,7 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測: 先頭行は「見出し レベル 2 ロイヤルパームホテル」。そこから下へ進むと
@@ -23,7 +23,7 @@ assert -last 2 見出し
 
 # ループは MaxWhileIterations（既定 100）で打ち切られ、超過時は実行が失敗する。
 while {![speech_contains お客様の声]} {
-    send_key downArrow
+    key downArrow
 }
 get_last_speech
 assert -last 2 お客様の声

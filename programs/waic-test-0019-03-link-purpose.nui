@@ -14,24 +14,24 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_focus_mode
-send_key control+home
+key control+home
 
 # 1. 最初のリンク（Twitter等）を確認
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 
 # 2. 次のリンク（名前の隣のTwitter等）を確認
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 
 # 3. さらに次の要素を確認
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 
 get_speech_history 120
 expect -last 120 Twitter
-send_key escape
+key escape
 expect -last 120 SNS

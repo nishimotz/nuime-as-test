@@ -15,7 +15,7 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測: f（フォーム項目）で 10 個のコントロールを順に確認。
@@ -32,48 +32,48 @@ clear_speech_history
 # fieldset は group ロールであり、ARIA 1.2 で aria-required は group に定義されていない。
 # ラジオ項目に「必須」が出ないのは仕様どおりで、支援技術のギャップではなく
 # ページ側の ARIA の誤用。よって not-needed（D1）として扱う。
-send_key f
+key f
 get_last_speech
 expect -last 2 ログインネーム
 expect -last 2 必須
 
-send_key f
+key f
 get_last_speech
 expect -last 2 パスワード
 expect -last 2 必須
 
-send_key f
+key f
 get_last_speech
 expect -last 2 コンボボックス
 expect -last 2 必須
 
-send_key f
+key f
 get_last_speech
 expect -last 2 コンボボックス
 expect -last 2 必須
 
-send_key f
+key f
 get_last_speech
 expect -last 2 利用している
 expect -last 2 ラジオボタン
 assert -last 1 -count 0 必須
 
-send_key f
+key f
 get_last_speech
 expect -last 2 利用していない
 expect -last 2 ラジオボタン
 
-send_key f
+key f
 get_last_speech
 expect -last 2 PC-Talker
 expect -last 2 必須
 
-send_key f
+key f
 get_last_speech
 expect -last 2 NVDA
 expect -last 2 必須
 
-send_key f
+key f
 get_last_speech
 expect -last 2 その他コメント
 expect -last 2 必須

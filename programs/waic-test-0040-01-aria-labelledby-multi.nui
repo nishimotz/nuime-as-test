@@ -15,9 +15,9 @@ dismiss_dialog
 ensure_browse_mode
 clear_speech_history
 
-send_key control+home
-send_key tab
-send_key NVDA+tab
+key control+home
+key tab
+key NVDA+tab
 get_last_speech
 expect -all タイムアウトの延長 20 分 エディット
 

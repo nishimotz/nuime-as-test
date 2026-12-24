@@ -11,23 +11,23 @@
 
 ensure_browser_focus
 dismiss_dialog
-send_key control+home
+key control+home
 get_last_speech
-send_key tab
+key tab
 get_last_speech
-send_key NVDA+tab
+key NVDA+tab
 get_last_speech
-send_key tab
+key tab
 get_last_speech
-send_key NVDA+tab
+key NVDA+tab
 get_last_speech
-send_key tab
+key tab
 get_last_speech
-send_key NVDA+tab
+key NVDA+tab
 get_last_speech
-send_key tab
+key tab
 get_last_speech
-send_key NVDA+tab
+key NVDA+tab
 get_last_speech
 get_speech_history 220
 expect -last 220 {トグルボタン 押されていません}

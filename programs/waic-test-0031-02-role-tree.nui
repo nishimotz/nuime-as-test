@@ -13,30 +13,30 @@ ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
 clear_speech_history
-send_key control+home
+key control+home
 # 実測（Tab 順）:
 #   ツリービュー / 鳥 ツリービュー項目 選択 1の 2 レベル 1 /
 #   猫 ツリービュー項目 選択 2の 2 レベル 1 / グループ / シャム ツリービュー項目 レベル 2
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 ツリービュー
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 鳥
 expect -last 1 ツリービュー項目
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 猫
 expect -last 1 ツリービュー項目
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 グループ
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 シャム
 expect -last 1 レベル 2

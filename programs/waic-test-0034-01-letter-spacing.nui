@@ -15,17 +15,17 @@
 ensure_browser_focus
 ensure_browse_mode
 sleep 2
-send_key escape
+key escape
 clear_speech_history
 
-send_key control+home
+key control+home
 
 # 1 番目: 空白なしの「東京都」
-send_key h
+key h
 get_last_speech -skip-mode-announcements
 expect 東京都
 
 # 3 番目: 空白ありの「東 京 都」（2 番目は同一文言のため省略される）
-send_key downArrow
+key downArrow
 get_last_speech -skip-mode-announcements
 expect {東 京 都}

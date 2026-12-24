@@ -12,59 +12,59 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測: Tab 順に、必須の 8 項目すべてで「必須」が読まれる
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 ログインネーム
 expect -last 1 必須
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 パスワード
 expect -last 1 必須
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 利用しているOS PC
 expect -last 1 コンボボックス
 expect -last 1 必須
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 利用しているOS モバイル
 expect -last 1 コンボボックス
 expect -last 1 必須
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 利用している
 expect -last 1 ラジオボタン
 expect -last 1 必須
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 PC-Talker
 expect -last 1 チェックボックス
 expect -last 1 必須
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 NVDA
 expect -last 1 チェックボックス
 expect -last 1 必須
 
-send_key tab
-send_key NVDA+tab
+key tab
+key NVDA+tab
 get_last_speech
 expect -last 1 その他コメント
 expect -last 1 複数行

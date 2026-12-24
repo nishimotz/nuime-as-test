@@ -12,10 +12,10 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_focus_mode
-send_key control+home
-send_key tab
-send_key tab
-send_key enter
+key control+home
+key tab
+key tab
+key enter
 get_speech_history 60
 expect -last 60 電子メールアドレス
 expect -last 60 エラーがあります

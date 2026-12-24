@@ -12,14 +12,14 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
-send_key f6
+key control+home
+key f6
 get_last_speech
-send_key tab
+key tab
 get_last_speech
-send_key NVDA+tab
+key NVDA+tab
 get_last_speech
-send_key NVDA+upArrow
+key NVDA+upArrow
 get_last_speech
 get_speech_history 120
 expect -last 120 -any リンク {ウェブアクセシビリティ基盤委員会公開サイト}

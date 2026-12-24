@@ -11,7 +11,7 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 
 # 実測: f でコンボボックスへ移り、フォーカスモードで downArrow により値が 2 に変わる。
 # NVDA+tab の読み: 「日前に  通知:  コンボボックス  2  フォーカス  折りたたみ」
@@ -19,11 +19,11 @@ send_key control+home
 # コンボボックスは選択中の選択肢のテキストを寄与するため、仕様どおりなら
 # 値が名前に含まれるはずだが、Firefox + NVDA の実測では名前が「日前に  通知:」に
 # とどまり、値 2 は別に読まれる（実装側の差）。語順が一致しないため B のまま。
-send_key f
+key f
 ensure_focus_mode
 clear_speech_history
-send_key downArrow
-send_key NVDA+tab
+key downArrow
+key NVDA+tab
 get_last_speech
 expect -last 3 日前に
 expect -last 3 通知:

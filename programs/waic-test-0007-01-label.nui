@@ -17,23 +17,22 @@ sleep 1
 get_last_speech -skip-mode-announcements
 clear_speech_history
 
-send_key control+home
-send_key tab
+key control+home
+key tab
 get_last_speech -skip-mode-announcements
 expect -all メールアドレスを入力してください エディット
 
-set_clipboard test@example.com
-send_key control+v
+type test@example.com
 get_last_speech -skip-mode-announcements
 
-send_key tab
+key tab
 get_last_speech -skip-mode-announcements
 expect -all 申し込む ボタン
 
-send_key enter
+key enter
 sleep 3
-send_key control+l
-send_key control+c
+key control+l
+key control+c
 set submitted_url [get_clipboard]
 
 if {[string match *WAIC-CODE-0007-01-ref.html* $submitted_url]} {

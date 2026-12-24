@@ -12,11 +12,11 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
+key control+home
 clear_speech_history
 
 # 実測（開始位置）: t で「営業部連絡先一覧  テーブル  5行 5列  キャプション  営業部連絡先一覧」
-send_key t
+key t
 get_last_speech
 expect -last 1 営業部連絡先一覧
 expect -last 1 テーブル
@@ -27,7 +27,7 @@ expect -last 1 5行 5列
 # 表の終わりと次の表の始まりが同時に通知される。
 # 決め打ちをやめ、表の外に出るまで矢印で進む（上限は while の既定 100 回）
 while {![speech_contains テーブルの外]} {
-    send_key downArrow
+    key downArrow
 }
 get_last_speech
 expect -last 1 テーブルの外

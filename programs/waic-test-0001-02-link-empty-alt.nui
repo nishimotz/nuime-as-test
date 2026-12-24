@@ -12,8 +12,8 @@
 ensure_browser_focus
 dismiss_dialog
 ensure_browse_mode
-send_key control+home
-send_key tab
+key control+home
+key tab
 get_last_speech
 get_speech_history 30
 expect -last 30 ウェブアクセシビリティ基盤委員会公開サイト
